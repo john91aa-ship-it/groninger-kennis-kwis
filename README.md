@@ -1,6 +1,6 @@
 # De Groninger Kennis Kwis
 
-Een vrolijke, openbare kennisquiz met vijf routes over **Niekerk**, **Hoogkerk**, de **stad Groningen**, **Eelde-Paterswolde** en **bekende Groningse dorpen**.
+Een vrolijke, openbare kennisquiz met **tien lokale routes** door Groningen en Noord-Drenthe.
 
 ## Live app
 
@@ -15,6 +15,11 @@ De app werkt in de browser en kan op telefoon of computer worden geïnstalleerd 
 - Groningen
 - Eelde-Paterswolde
 - Bekende Groningse dorpen: Winsum, Bourtange, Haren, Leek, Zuidhorn en Aduard
+- Holwierde
+- Appingedam
+- Delfzijl
+- Martenshoek
+- Hoogezand
 
 ## Functies
 
@@ -23,6 +28,7 @@ De app werkt in de browser en kan op telefoon of computer worden geïnstalleerd 
 - Persoonlijk diploma bij minimaal 7 van de 10 goede antwoorden
 - Installatie als web-app
 - Voorwaarden, privacy-informatie en bronvermelding
+- Automatische offline updates
 
 ## Lokaal gebruiken
 

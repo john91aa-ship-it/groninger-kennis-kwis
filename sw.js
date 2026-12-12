@@ -1,10 +1,10 @@
-const CACHE_NAME = "groninger-kennis-kwis-v3";
+const CACHE_NAME = "groninger-kennis-kwis-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=5",
-  "./manifest.webmanifest?v=5",
+  "./styles.css?v=7",
+  "./app.js?v=7",
+  "./manifest.webmanifest?v=7",
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png"

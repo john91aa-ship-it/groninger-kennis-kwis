@@ -104,6 +104,111 @@ const quizzes = {
       { category: "ADUARD", question: "Wat was de huidige Abdijkerk van Aduard oorspronkelijk?", options: ["De ziekenzaal van het klooster", "Een kasteelzaal", "Een korenmolen", "Een veerhuis"], answer: "De ziekenzaal van het klooster", fact: "De romanogotische Abdijkerk was ooit de ziekenzaal van het klooster en geldt als een bijzonder oud medisch monument." },
     ],
   },
+  holwierde: {
+    label: "Holwierde",
+    short: "HLW",
+    highlights: [
+      "Holwierde ontstond in de vroege middeleeuwen als wierdedorp.",
+      "De plaats werd in 1247 voor het eerst genoemd.",
+      "In de Stefanuskerk bleef een laatgotisch oksaal uit 1560 bewaard.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Holwierde?", options: ["Eemsdelta", "Het Hogeland", "Westerwolde", "Oldambt"], answer: "Eemsdelta", fact: "Holwierde hoort bij de gemeente Eemsdelta, die in 2021 ontstond uit Appingedam, Delfzijl en Loppersum." },
+      { category: "DORPSVORM", question: "Wat voor soort dorp is Holwierde van oorsprong?", options: ["Een wierdedorp", "Een veenkolonie", "Een vestingdorp", "Een brinkdorp"], answer: "Een wierdedorp", fact: "Holwierde ontstond op een oeverwal die door bewoners kunstmatig werd verhoogd tot een wierde." },
+      { category: "HELE OUDE DOOS", question: "In welke periode ontstond Holwierde?", options: ["Vroege middeleeuwen", "Romeinse tijd", "Zeventiende eeuw", "Na 1900"], answer: "Vroege middeleeuwen", fact: "Het dorp ontstond in de vroege middeleeuwen op de verhoogde oeverwal." },
+      { category: "OUD PAPIER", question: "In welk jaar werd Holwierde voor het eerst genoemd?", options: ["1247", "1560", "1806", "1945"], answer: "1247", fact: "De eerste bekende vermelding van Holwierde komt uit 1247. Oude vormen van de naam zijn Halwirth en Halfwirth." },
+      { category: "AAN ELKAAR GEGROEID", question: "Welke wierdebuurt groeide in de negentiende eeuw aan Holwierde vast?", options: ["Katmis", "Krewerd", "Marsum", "Biessum"], answer: "Katmis", fact: "De oostelijk gelegen wierdebuurt Katmis groeide in de negentiende eeuw aan Holwierde vast." },
+      { category: "OVER HET WATER", question: "Via welk water kreeg Holwierde een verbinding richting het Damsterdiep?", options: ["Groote Heekt", "Winsumerdiep", "Hoendiep", "Boterdiep"], answer: "Groote Heekt", fact: "In de late middeleeuwen liep via de Groote Heekt een goede waterverbinding richting het Damsterdiep." },
+      { category: "BORGVERHAAL", question: "Welke borg stond tot in de zeventiende eeuw bij Holwierde?", options: ["Eisingeheem", "Nienoord", "Verhildersum", "Fraeylemaborg"], answer: "Eisingeheem", fact: "Bij Holwierde stond de borg Eisingeheem. Later kwam op die plek een boerderij." },
+      { category: "DE DORPSKERK", question: "Uit welke eeuw stamt de oudste kern van de Stefanuskerk?", options: ["11e eeuw", "14e eeuw", "17e eeuw", "20e eeuw"], answer: "11e eeuw", fact: "De oorspronkelijk romaanse kerk stamt waarschijnlijk uit de late elfde eeuw." },
+      { category: "BIJZONDER BINNEN", question: "Welk zeldzaam kerkonderdeel uit 1560 bleef in Holwierde intact?", options: ["Een laatgotisch oksaal", "Een marmeren koepel", "Een glazen toren", "Een gouden orgel"], answer: "Een laatgotisch oksaal", fact: "De Stefanuskerk is een van de weinige kerken waar het laatgotische oksaal uit 1560 intact bleef." },
+      { category: "OORLOGSSPOREN", question: "Wanneer werd Holwierde zwaar getroffen door oorlogsgeweld?", options: ["In de laatste maand van de Tweede Wereldoorlog", "Tijdens de Tachtigjarige Oorlog", "In de Franse tijd", "Tijdens de Eerste Wereldoorlog"], answer: "In de laatste maand van de Tweede Wereldoorlog", fact: "Holwierde liep in de laatste oorlogsmaand van 1945 zware schade op. Veel bebouwing dateert daarom van na de oorlog." },
+    ],
+  },
+  appingedam: {
+    label: "Appingedam",
+    short: "APP",
+    highlights: [
+      "Appingedam verwierf in 1327 stadsrechten.",
+      "De drie hangende keukens hangen boven het Damsterdiep.",
+      "De dertiende-eeuwse Nicolaïkerk is ouder dan de stadstitel.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Appingedam sinds 2021?", options: ["Eemsdelta", "Groningen", "Oldambt", "Het Hogeland"], answer: "Eemsdelta", fact: "Appingedam, Delfzijl en Loppersum gingen op 1 januari 2021 samen verder als de gemeente Eemsdelta." },
+      { category: "ECHTE STAD", question: "In welk jaar verwierf Appingedam stadsrechten?", options: ["1327", "1224", "1635", "2021"], answer: "1327", fact: "Appingedam geldt sinds 1327 als stad en is een van de twee middeleeuwse steden in de provincie Groningen." },
+      { category: "OUD PAPIER", question: "In welk jaar duikt de plaatsnaam Appingedam voor het eerst op in bronnen?", options: ["1224", "1040", "1560", "1815"], answer: "1224", fact: "De plaatsnaam Appingedam komt voor het eerst voor in een bron uit 1224." },
+      { category: "AAN HET WATER", question: "Aan welk diep ligt de historische binnenstad van Appingedam?", options: ["Damsterdiep", "Winsumerdiep", "Hoendiep", "Boterdiep"], answer: "Damsterdiep", fact: "Het Damsterdiep was een belangrijke vaarweg voor de handel en loopt nog altijd door het historische centrum." },
+      { category: "STADSICOON", question: "Hoeveel beroemde hangende keukens heeft Appingedam?", options: ["Drie", "Eén", "Zeven", "Twaalf"], answer: "Drie", fact: "De drie hangende keukens boven het Damsterdiep zijn de bekendste bezienswaardigheid van de stad." },
+      { category: "SLIM VERBOUWD", question: "Waarom werden de keukens aan de achterkant van de huizen gehangen?", options: ["Om binnen woonruimte te behouden", "Om schepen tegen te houden", "Als verdediging", "Om vis te drogen"], answer: "Om binnen woonruimte te behouden", fact: "Toen pakhuizen woningen werden, bouwden bewoners de keukens boven het water zodat binnen meer woonruimte overbleef." },
+      { category: "DE GROTE KERK", question: "Hoe heet de middeleeuwse kerk in het centrum?", options: ["Nicolaïkerk", "Martinitoren", "Stefanuskerk", "Petruskerk"], answer: "Nicolaïkerk", fact: "De dertiende-eeuwse Nicolaïkerk is een belangrijk voorbeeld van de romano-gotische bouwstijl." },
+      { category: "GROOTS IN DE OMMELANDEN", question: "Wat is bijzonder aan de Nicolaïkerk?", options: ["Het is de grootste kerk van de Groninger Ommelanden", "Hij staat op een eiland", "Hij heeft geen muren", "Hij werd na 2000 gebouwd"], answer: "Het is de grootste kerk van de Groninger Ommelanden", fact: "De Nicolaïkerk geldt als de grootste kerk van de Groninger Ommelanden." },
+      { category: "HET RAADHUIS", question: "Welke functie had de benedenverdieping van het oude raadhuis ooit?", options: ["Waag", "Scheepswerf", "Gevangenistoren", "Molen"], answer: "Waag", fact: "Het zeventiende-eeuwse raadhuis is tegen de Nicolaïkerk gebouwd en had beneden ooit een waagfunctie." },
+      { category: "HANDELSSTAD", question: "Met welke stad concurreerde Appingedam in de middeleeuwen?", options: ["Groningen", "Assen", "Leeuwarden", "Emmen"], answer: "Groningen", fact: "Dankzij de gunstige ligging en handel groeide Appingedam uit tot een concurrent van de stad Groningen." },
+    ],
+  },
+  delfzijl: {
+    label: "Delfzijl",
+    short: "DZL",
+    highlights: [
+      "De naam Delfzijlen komt al voor in een oorkonde uit 1303.",
+      "De havenplaats ontstond bij sluizen in de Delf, het huidige Damsterdiep.",
+      "Delfzijl is een poort naar het Werelderfgoed Waddenzee.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Delfzijl sinds 2021?", options: ["Eemsdelta", "Oldambt", "Het Hogeland", "Westerwolde"], answer: "Eemsdelta", fact: "Delfzijl, Appingedam en Loppersum vormen sinds 2021 samen de gemeente Eemsdelta." },
+      { category: "OUD PAPIER", question: "Uit welk jaar komt de vroegste vermelding van ‘Delfzijlen’?", options: ["1303", "1591", "1813", "1870"], answer: "1303", fact: "De naam ‘Delfzijlen’ staat al in een oorkonde uit 1303." },
+      { category: "NAAMVERKLARING", question: "Waar verwijst het deel ‘zijl’ in Delfzijl naar?", options: ["Een sluis", "Een zeilschip", "Een eiland", "Een vuurtoren"], answer: "Een sluis", fact: "Een zijl is een sluis. Delfzijl ontstond bij de sluizen in de Delf." },
+      { category: "DE OUDE DELF", question: "Hoe heet de waterweg de Delf tegenwoordig?", options: ["Damsterdiep", "Eemskanaal", "Reitdiep", "Hoendiep"], answer: "Damsterdiep", fact: "De Delf is de historische waterweg die we nu kennen als het Damsterdiep." },
+      { category: "OVERLADEN", question: "Welke schepen wisselden bij de sluizen hun lading uit?", options: ["Binnenschippers en zeevaarders", "Alleen vissersboten", "Rondvaartboten en kano’s", "Veerponten en woonboten"], answer: "Binnenschippers en zeevaarders", fact: "Bij de sluizen konden binnenschippers en zeevaarders goederen van het ene op het andere schip overladen." },
+      { category: "NIEUWE VAARWEG", question: "Welk kanaal werd rond 1870 gegraven om Groningen via Delfzijl met zee te verbinden?", options: ["Eemskanaal", "Van Starkenborghkanaal", "Noord-Willemskanaal", "Winschoterdiep"], answer: "Eemskanaal", fact: "Rond 1870 werd het Eemskanaal gegraven en kwam er een nieuwe zeesluis bij Delfzijl." },
+      { category: "VESTINGSTAD", question: "Hoeveel bastions kreeg de versterkte vesting na 1591?", options: ["Zes", "Twee", "Negen", "Twaalf"], answer: "Zes", fact: "Na de verovering door Staatse troepen in 1591 werd Delfzijl versterkt met zes bastions en een brede gracht." },
+      { category: "WERELDERFGOED", question: "Naar welk UNESCO-werelderfgoed vormt Delfzijl een poort?", options: ["De Waddenzee", "De Beemster", "Kinderdijk", "De Veluwe"], answer: "De Waddenzee", fact: "De Waddenzee staat sinds 2009 op de Werelderfgoedlijst. Het kustproject Marconi presenteert Delfzijl als poort naar dit gebied." },
+      { category: "MUZEEAQUARIUM", question: "Uit welke zeeën komen de dieren in het aquarium van Delfzijl?", options: ["Waddenzee en Noordzee", "Middellandse Zee en Rode Zee", "Caribische Zee", "Oostzee en Zwarte Zee"], answer: "Waddenzee en Noordzee", fact: "Het MuzeeAquarium toont vissen en andere zeedieren uit de Waddenzee en Noordzee." },
+      { category: "ARCHEOLOGIE", question: "Welk bijzonder bouwwerk is bij Delfzijl gevonden?", options: ["Het noordelijkste hunebed van Nederland", "Een Romeins amfitheater", "Een piramide", "Een middeleeuws paleis"], answer: "Het noordelijkste hunebed van Nederland", fact: "In de buurt van Delfzijl werd het noordelijkste hunebed van Nederland gevonden. Het is te zien in het MuzeeAquarium." },
+    ],
+  },
+  martenshoek: {
+    label: "Martenshoek",
+    short: "MHK",
+    highlights: [
+      "Martenshoek ontstond als kanaaldorp bij een sluis in het Winschoterdiep.",
+      "In de negentiende eeuw passeerden jaarlijks ongeveer 40.000 schepen de sluis.",
+      "Scheepsbouw en toeleveringsbedrijven bepaalden lange tijd het dorpsbeeld.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Waar maakt Martenshoek tegenwoordig deel van uit?", options: ["Hoogezand", "Delfzijl", "Winsum", "Stadskanaal"], answer: "Hoogezand", fact: "Martenshoek begon als zelfstandig kanaaldorp en is tegenwoordig een wijk van Hoogezand in de gemeente Midden-Groningen." },
+      { category: "DORPSVORM", question: "Wat voor soort plaats was Martenshoek oorspronkelijk?", options: ["Een kanaaldorp", "Een wierdedorp", "Een vestingstad", "Een vissersdorp"], answer: "Een kanaaldorp", fact: "Martenshoek groeide als kanaaldorp langs het Winschoterdiep." },
+      { category: "HET BEGIN", question: "Wanneer ontstond Martenshoek?", options: ["Begin 17e eeuw", "Rond 1200", "Eind 19e eeuw", "Na 1945"], answer: "Begin 17e eeuw", fact: "Het dorp ontstond in het begin van de zeventiende eeuw bij een sluizencomplex." },
+      { category: "BIJ DE SLUIS", question: "Aan welk water ontstond Martenshoek?", options: ["Winschoterdiep", "Damsterdiep", "Reitdiep", "Eemskanaal"], answer: "Winschoterdiep", fact: "De sluis in het Winschoterdiep trok scheepvaart, handel en bedrijvigheid naar Martenshoek." },
+      { category: "GRAVEN MAAR", question: "Vanaf welk jaar werd het Winschoterdiep op initiatief van de Stad gegraven?", options: ["1618", "1247", "1806", "1949"], answer: "1618", fact: "Vanaf 1618 liet de stad Groningen het Winschoterdiep in oostelijke richting graven." },
+      { category: "DRUK BIJ DE SLUIS", question: "Hoeveel schepen passeerden in de negentiende eeuw ongeveer per jaar de sluis?", options: ["40.000", "400", "4.000", "400.000"], answer: "40.000", fact: "In de negentiende eeuw passeerden jaarlijks ongeveer 40.000 schepen de sluis van Martenshoek." },
+      { category: "SCHEEPSBOUW", question: "Waardoor verplaatsten veel werven zich rond 1880 naar Martenshoek en Foxham?", options: ["De bouw van ijzeren schepen", "De komst van vliegtuigen", "De sluiting van de haven", "De aanleg van een snelweg"], answer: "De bouw van ijzeren schepen", fact: "Toen de bouw van ijzeren schepen opkwam, schoven werven vanuit Hoogezand westwaarts naar Martenshoek en Foxham." },
+      { category: "DE KERK", question: "In welk jaar werd de Sint-Martinuskerk bij Martenshoek gebouwd?", options: ["1891", "1618", "1669", "1986"], answer: "1891", fact: "De Sint-Martinuskerk werd in 1891 gebouwd tussen Martenshoek en Foxham." },
+      { category: "ARCHITECTUUR", question: "Wie ontwierp de Sint-Martinuskerk?", options: ["Nicolaas Molenaar", "Pierre Cuypers", "Berlage", "Egbert Reitsma"], answer: "Nicolaas Molenaar", fact: "De kerk werd ontworpen door Nicolaas Molenaar, een leerling van Pierre Cuypers." },
+      { category: "HERINNERING", question: "Welk beeld kwam na het dempen van het diep op de plek van de sluis?", options: ["Salomon en Leentje", "Peerd van Ome Loeks", "Vrouwe Justitia", "Bommen Berend"], answer: "Salomon en Leentje", fact: "Na het dempen in 1986 kwam op de vroegere sluisplek een zandstenen beeld van Salomon en Leentje, een Joods echtpaar uit Martenshoek." },
+    ],
+  },
+  hoogezand: {
+    label: "Hoogezand",
+    short: "HGZ",
+    highlights: [
+      "Hoogezand werd in 1618 door de stad Groningen als veenkolonie gesticht.",
+      "De naam verwijst naar het hooggelegen ‘Hooge Sandt’ in het veen.",
+      "Scheepvaart, scheepsbouw en industrie brachten het dorp tot bloei.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Hoogezand?", options: ["Midden-Groningen", "Eemsdelta", "Oldambt", "Veendam"], answer: "Midden-Groningen", fact: "Hoogezand ligt in de gemeente Midden-Groningen." },
+      { category: "DORPSVORM", question: "Wat voor soort dorp is Hoogezand van oorsprong?", options: ["Een veenkoloniaal dorp", "Een wierdedorp", "Een vestingdorp", "Een vissersdorp"], answer: "Een veenkoloniaal dorp", fact: "Hoogezand ontstond bij de ontginning van het hoogveen en groeide langs een kanaal uit tot veenkoloniaal dorp." },
+      { category: "STICHTINGSJAAR", question: "In welk jaar werd Hoogezand door de Stad gesticht?", options: ["1618", "1327", "1669", "1949"], answer: "1618", fact: "De stad Groningen stichtte Hoogezand in 1618 tijdens de grootschalige vervening." },
+      { category: "NAAM & LANDSCHAP", question: "Waar verwijst de naam Hoogezand naar?", options: ["Een hooggelegen zandige plek in het veen", "Een hoge zeedijk", "Een zandstenen kerktoren", "Een hoge duin aan zee"], answer: "Een hooggelegen zandige plek in het veen", fact: "De naam komt van het hooggelegen ‘Hooge Sandt’ dat men tijdens het graven door het veen aantrof." },
+      { category: "AAN HET WATER", question: "Langs welk kanaal groeide Hoogezand?", options: ["Winschoterdiep", "Damsterdiep", "Hoendiep", "Boterdiep"], answer: "Winschoterdiep", fact: "Langs het Winschoterdiep ontstond een lang lint van woningen, werkplaatsen en scheepswerven." },
+      { category: "VAARROUTE", question: "In welk jaar was het gegraven kanaal tot Zuidbroek bevaarbaar?", options: ["1628", "1618", "1734", "1868"], answer: "1628", fact: "In 1628 was de kanaalverbinding vanuit de Hunze via Hoogezand tot Zuidbroek voltooid." },
+      { category: "DE DAMKERK", question: "In welk jaar werd de Damkerk gebouwd?", options: ["1669", "1618", "1783", "1926"], answer: "1669", fact: "De witgepleisterde Damkerk werd in 1669 met geld van de stad Groningen gebouwd." },
+      { category: "INDUSTRIEPRIMEUR", question: "Welke landelijke primeur kreeg Hoogezand in 1869?", options: ["De eerste strokartonfabriek", "De eerste luchthaven", "De eerste suikerfabriek", "De eerste universiteit"], answer: "De eerste strokartonfabriek", fact: "In 1869 opende in Hoogezand de eerste strokartonfabriek van Nederland." },
+      { category: "IJZEREN SCHEPEN", question: "Waarheen verplaatsten scheepswerven zich rond 1880?", options: ["Martenshoek en Foxham", "Appingedam en Delfzijl", "Winsum en Bedum", "Haren en Glimmen"], answer: "Martenshoek en Foxham", fact: "Met de opkomst van ijzeren schepen verhuisden veel werven westwaarts naar Martenshoek en Foxham." },
+      { category: "SAMEN ÉÉN", question: "In welk jaar fuseerden Hoogezand en Sappemeer definitief tot één gemeente?", options: ["1949", "1811", "1969", "2018"], answer: "1949", fact: "Hoogezand en Sappemeer waren al aaneengegroeid, maar werden in 1949 definitief één gemeente." },
+    ],
+  },
 };
 
 const ROUTE_COUNT = Object.keys(quizzes).length;
@@ -420,7 +525,7 @@ if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.
 
 document.querySelector("[data-share-app]").addEventListener("click", async () => {
   const url = `${window.location.origin}${window.location.pathname}`;
-  const text = "Speel de Groninger Kennis Kwis: kies uit vijf lokale routes en verdien een diploma.";
+  const text = `Speel de Groninger Kennis Kwis: kies uit ${ROUTE_COUNT} lokale routes en verdien een diploma.`;
   try {
     if (navigator.share) {
       await navigator.share({ title: "De Groninger Kennis Kwis", text, url });
