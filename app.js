@@ -62,7 +62,51 @@ const quizzes = {
       { category: "UITZICHT", question: "Hoe hoog is het dakterras van Forum Groningen?", options: ["45 meter", "97 meter", "29 meter", "70 meter"], answer: "45 meter", fact: "Het Forum is 45 meter hoog, telt tien verdiepingen en heeft bovenop een openbaar dakterras." },
     ],
   },
+  eeldepaterswolde: {
+    label: "Eelde-Paterswolde",
+    short: "E-P",
+    highlights: [
+      "Eelde en Paterswolde groeiden in de twintigste eeuw aaneen tot een tweelingdorp.",
+      "Het is de grootste kern van de Drentse gemeente Tynaarlo.",
+      "Groningen Airport Eelde werd officieel geopend in 1931.",
+    ],
+    questions: [
+      { category: "NET OVER DE GRENS", question: "In welke provincie ligt Eelde-Paterswolde?", options: ["Drenthe", "Groningen", "Friesland", "Overijssel"], answer: "Drenthe", fact: "Eelde-Paterswolde ligt in de provincie Drenthe, vlak ten zuiden van de stad Groningen." },
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Eelde-Paterswolde?", options: ["Tynaarlo", "Groningen", "Noordenveld", "Assen"], answer: "Tynaarlo", fact: "Eelde-Paterswolde is de grootste kern van de gemeente Tynaarlo." },
+      { category: "SAMEN STERK", question: "Waarom wordt Eelde-Paterswolde een tweelingdorp genoemd?", options: ["Eelde en Paterswolde groeiden aan elkaar", "Er staan twee identieke kerken", "Het dorp ligt in twee landen", "Het werd door een tweeling gesticht"], answer: "Eelde en Paterswolde groeiden aan elkaar", fact: "Eelde en Paterswolde groeiden in de loop van de twintigste eeuw steeds verder aan elkaar." },
+      { category: "OUDE NAAM", question: "Onder welke naam werd Eelde al in 1139 genoemd?", options: ["Elde", "Elderia", "Paterswolda", "Aelderen"], answer: "Elde", fact: "Eelde is de oudste nederzetting van het tweelingdorp en werd in 1139 vermeld als ‘Elde’." },
+      { category: "DE OUDE ROUTE", question: "Welke weg behoort tot de oudste wegen door Eelde-Paterswolde?", options: ["Hoofdweg", "A7", "Hereweg", "Nienoordlaan"], answer: "Hoofdweg", fact: "De Hoofdweg en de Hooiweg behoren tot de oudste wegen. Rond de Hoofdweg ontwikkelde het dorp zich verder." },
+      { category: "LANDGOEDEREN", question: "Waarom vestigde de adel zich graag rond Eelde-Paterswolde?", options: ["Door de nabijheid van Groningen", "Door de zeehaven", "Door de steenkoolmijnen", "Door de hoge bergen"], answer: "Door de nabijheid van Groningen", fact: "De korte afstand tot de stad Groningen maakte het gebied aantrekkelijk voor adellijke families die er landgoederen stichtten." },
+      { category: "IN DE LUCHT", question: "Welke luchthaven ligt bij het tweelingdorp?", options: ["Groningen Airport Eelde", "Schiphol", "Lelystad Airport", "Vliegbasis Leeuwarden"], answer: "Groningen Airport Eelde", fact: "Het nabijgelegen Groningen Airport Eelde geeft het tweelingdorp bekendheid in heel Noord-Nederland." },
+      { category: "VLIEGVELDHISTORIE", question: "In welk jaar werd het vliegveld bij Eelde officieel geopend?", options: ["1931", "1913", "1954", "1988"], answer: "1931", fact: "Het vliegveld werd op 23 mei 1931 officieel geopend met een vliegshow die tienduizenden bezoekers trok." },
+      { category: "EERSTE VLUCHT", question: "Waarheen ging in 1931 de eerste passagiersvlucht vanaf Eelde?", options: ["Schiphol", "Londen", "Borkum", "Kopenhagen"], answer: "Schiphol", fact: "Op 15 augustus 1931 vertrok de eerste passagiersvlucht van Eelde naar Schiphol en terug." },
+      { category: "DORPSROEM", question: "Wat is Eelde-Paterswolde binnen de gemeente Tynaarlo?", options: ["De grootste kern", "De provinciehoofdstad", "De oudste vesting", "De enige plaats met een station"], answer: "De grootste kern", fact: "Samen vormen Eelde en Paterswolde de grootste kern van de gemeente Tynaarlo." },
+    ],
+  },
+  dorpen: {
+    label: "Groninger dorpen",
+    short: "DORPEN",
+    highlights: [
+      "Winsum werd in 2020 verkozen tot allermooiste dorp van Nederland.",
+      "Bourtange groeide uit tot een beroemde stervormige vesting.",
+      "Van Haren tot Aduard: ieder dorp heeft een heel eigen verhaal.",
+    ],
+    questions: [
+      { category: "WINSUM", question: "Welke landelijke titel kreeg Winsum in 2020 van de ANWB?", options: ["Allermooiste dorp van Nederland", "Groenste dorp van Europa", "Oudste dorp van Nederland", "Beste vestingdorp"], answer: "Allermooiste dorp van Nederland", fact: "De ANWB verkoos Winsum in 2020 tot het allermooiste dorp van Nederland." },
+      { category: "WINSUM", question: "Welk water loopt als een blauwe ader door Winsum?", options: ["Winsumerdiep", "Hoendiep", "Damsterdiep", "Reitdiep"], answer: "Winsumerdiep", fact: "Het Winsumerdiep loopt dwars door het dorp en hoort samen met de bruggen, kerken en molens bij het bekende dorpsbeeld." },
+      { category: "BOURTANGE", question: "Wie gaf in 1580 opdracht voor een eerste versterking bij Bourtange?", options: ["Willem van Oranje", "Bommen Berend", "Napoleon", "Karel de Grote"], answer: "Willem van Oranje", fact: "Willem van Oranje gaf in 1580 opdracht om de belangrijke doorgang door het moeras te versterken." },
+      { category: "BOURTANGE", question: "In welk jaar bereikte Vesting Bourtange haar grootste omvang?", options: ["1742", "1580", "1851", "1992"], answer: "1742", fact: "De vesting bereikte in 1742 haar grootste omvang. De huidige reconstructie laat vooral die situatie zien." },
+      { category: "BOURTANGE", question: "Wanneer werd de militaire vesting Bourtange officieel opgeheven?", options: ["1851", "1672", "1742", "1945"], answer: "1851", fact: "In 1851 werd de vesting opgeheven. Bourtange werd daarna een agrarisch dorp en is later zorgvuldig gereconstrueerd." },
+      { category: "HAREN", question: "Op welke zandrug ligt het dorp Haren?", options: ["Hondsrug", "Utrechtse Heuvelrug", "Veluwe", "Sallandse Heuvelrug"], answer: "Hondsrug", fact: "Haren ontstond op de hoge ligging van de Hondsrug, langs de oude verbinding richting de stad Groningen." },
+      { category: "HAREN", question: "Sinds welk jaar hoort Haren bij de gemeente Groningen?", options: ["2019", "1969", "1990", "2022"], answer: "2019", fact: "Bij de gemeentelijke herindeling van 2019 werden Haren en Ten Boer onderdeel van de gemeente Groningen." },
+      { category: "LEEK", question: "Waarvoor is Museum Nienoord in Leek landelijk bekend?", options: ["Rijtuigen en arrensledes", "Treinen en trams", "Schepen en vuurtorens", "Vliegtuigen en zweefvliegers"], answer: "Rijtuigen en arrensledes", fact: "Museum Nienoord beheert de nationale collectie rijtuigen en arrensledes op het historische landgoed in Leek." },
+      { category: "ZUIDHORN", question: "Welke Zuidhorner straat is bekend om statige rentenierswoningen en villa’s?", options: ["De Gast", "De Brink", "De Markt", "De Schans"], answer: "De Gast", fact: "De Gast in Zuidhorn is een beschermd dorpsgezicht met statige woningen van welvarende boeren en renteniers." },
+      { category: "ADUARD", question: "Wat was de huidige Abdijkerk van Aduard oorspronkelijk?", options: ["De ziekenzaal van het klooster", "Een kasteelzaal", "Een korenmolen", "Een veerhuis"], answer: "De ziekenzaal van het klooster", fact: "De romanogotische Abdijkerk was ooit de ziekenzaal van het klooster en geldt als een bijzonder oud medisch monument." },
+    ],
+  },
 };
+
+const ROUTE_COUNT = Object.keys(quizzes).length;
 
 const screens = {
   start: document.querySelector('[data-screen="start"]'),
@@ -262,7 +306,7 @@ function validateStart() {
     return false;
   }
   if (!placeChoice) {
-    placeError.textContent = "Kies Niekerk, Hoogkerk of Groningen.";
+    placeError.textContent = "Kies eerst een plaats of dorpenroute.";
     startForm.querySelector('input[name="place"]').focus();
     return false;
   }
@@ -294,12 +338,12 @@ nextButton.addEventListener("click", () => {
 
 document.querySelector("[data-restart]").addEventListener("click", startQuiz);
 document.querySelector("[data-choose-route]").addEventListener("click", () => {
-  document.querySelector("[data-top-place]").textContent = "3 ROUTES";
+  document.querySelector("[data-top-place]").textContent = `${ROUTE_COUNT} ROUTES`;
   showScreen("start");
 });
 document.querySelector("[data-home]").addEventListener("click", (event) => {
   event.preventDefault();
-  document.querySelector("[data-top-place]").textContent = "3 ROUTES";
+  document.querySelector("[data-top-place]").textContent = `${ROUTE_COUNT} ROUTES`;
   showScreen("start");
 });
 
@@ -376,7 +420,7 @@ if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.
 
 document.querySelector("[data-share-app]").addEventListener("click", async () => {
   const url = `${window.location.origin}${window.location.pathname}`;
-  const text = "Speel de Groninger Kennis Kwis: kies Niekerk, Hoogkerk of Groningen en verdien een diploma.";
+  const text = "Speel de Groninger Kennis Kwis: kies uit vijf lokale routes en verdien een diploma.";
   try {
     if (navigator.share) {
       await navigator.share({ title: "De Groninger Kennis Kwis", text, url });

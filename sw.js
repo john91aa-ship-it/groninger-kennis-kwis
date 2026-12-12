@@ -1,4 +1,4 @@
-const CACHE_NAME = "groninger-kennis-kwis-v1";
+const CACHE_NAME = "groninger-kennis-kwis-v2";
 const APP_SHELL = [
   "./",
   "./index.html",

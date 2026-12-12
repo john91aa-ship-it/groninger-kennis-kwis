@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Groninger Kwis" />
     <meta
       name="description"
-      content="Kies Niekerk, Hoogkerk of Groningen en test je lokale kennis. Scoor minstens een 7 en verdien je persoonlijke diploma."
+      content="Kies uit vijf lokale kennisroutes over Groningen en Eelde-Paterswolde. Scoor minstens een 7 en verdien je persoonlijke diploma."
     />
     <title>De Groninger Kennis Kwis</title>
     <link rel="manifest" href="manifest.webmanifest" />
@@ -28,7 +28,7 @@
         <span class="brand-copy">GRONINGER<br /><strong>KENNIS KWIS</strong></span>
       </a>
       <div class="top-meta">
-        <span class="postal" data-top-place>3 ROUTES</span>
+        <span class="postal" data-top-place>5 ROUTES</span>
         <button class="app-action" type="button" data-share-app>
           <span class="desktop-label">Deel de app</span><span class="mobile-label">Delen</span>
         </button>
@@ -44,7 +44,7 @@
     <main id="game" class="game-shell">
       <section class="screen start-screen is-active" data-screen="start" aria-labelledby="start-title">
         <div class="start-copy">
-          <p class="eyebrow">NIEKERK · HOOGKERK · GRONINGEN</p>
+          <p class="eyebrow">VAN EELDE-PATERSWOLDE TOT BOURTANGE</p>
           <h1 id="start-title">Waar ben jij<br /><em>thuis in?</em></h1>
           <p class="intro">
             Vul je naam in, kies je plaats en speel tien lokale vragen. Met minstens zeven goede
@@ -92,6 +92,20 @@
                   <small>Stad</small>
                   <i aria-hidden="true"></i>
                 </label>
+                <label class="place-card">
+                  <input type="radio" name="place" value="eeldepaterswolde" required />
+                  <span class="place-type">TWEELINGDORP</span>
+                  <strong>Eelde-Paterswolde</strong>
+                  <small>Drenthe · vlak bij Stad</small>
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="place-card">
+                  <input type="radio" name="place" value="dorpen" required />
+                  <span class="place-type">MIXROUTE</span>
+                  <strong>Bekende dorpen</strong>
+                  <small>6 dorpen · 1 route</small>
+                  <i aria-hidden="true"></i>
+                </label>
               </div>
               <p class="field-error" data-place-error aria-live="polite"></p>
             </fieldset>
@@ -117,7 +131,7 @@
           <div class="land land-back"></div>
           <div class="land land-front"></div>
           <div class="road"></div>
-          <p class="art-label">Van middeleeuwse kerken tot d’Olle Grieze.</p>
+          <p class="art-label">Van tweelingdorp tot wierde en vesting.</p>
         </div>
       </section>
 
@@ -297,6 +311,8 @@
         <article><span>Niekerk</span><p>Een middeleeuws wegdorp met een tufstenen kerkschip van rond 1200.</p></article>
         <article><span>Hoogkerk</span><p>Genoemd naar zijn hogere ligging en in 1370 aangeduid als “Alta Ecclesia”.</p></article>
         <article><span>Groningen</span><p>Bekend uit een giftbrief van 1040 en universiteitsstad sinds 1614.</p></article>
+        <article><span>Eelde-Paterswolde</span><p>Een Drents tweelingdorp vlak bij Groningen, bekend van de luchthaven en landgoederen.</p></article>
+        <article><span>Groninger dorpen</span><p>Een mixroute langs Winsum, Bourtange, Haren, Leek, Zuidhorn en Aduard.</p></article>
         <article><span>Diploma</span><p>Je slaagt met minimaal 7 van de 10 vragen goed.</p></article>
       </div>
 
@@ -321,6 +337,20 @@
           <li><a href="https://www.rug.nl/museum/history/university-of-groningen/1614-1815" target="_blank" rel="noreferrer">Rijksuniversiteit Groningen — Geschiedenis</a></li>
           <li><a href="https://groningermuseum.nl/museum-gebouw" target="_blank" rel="noreferrer">Groninger Museum — Gebouw</a></li>
           <li><a href="https://forum.nl/nl/info/forum" target="_blank" rel="noreferrer">Forum Groningen — Het Forum</a></li>
+        </ul>
+        <p><strong>Eelde-Paterswolde</strong></p>
+        <ul>
+          <li><a href="https://www.tynaarlo.nl/plannen-en-projecten/omgevingsvisie/mijn-dorp" target="_blank" rel="noreferrer">Gemeente Tynaarlo — Eelde-Paterswolde</a></li>
+          <li><a href="https://www.tynaarlo.nl/ruimtelijkeplannen/NL.IMRO.1730.BPCentrumPatwolde-0301/t_NL.IMRO.1730.BPCentrumPatwolde-0301.html" target="_blank" rel="noreferrer">Gemeente Tynaarlo — Ontstaansgeschiedenis</a></li>
+          <li><a href="https://www.groningenairport.nl/over-groningen-airport-eelde/historisch-overzicht" target="_blank" rel="noreferrer">Groningen Airport Eelde — Historisch overzicht</a></li>
+        </ul>
+        <p><strong>Bekende Groningse dorpen</strong></p>
+        <ul>
+          <li><a href="https://www.anwb.nl/over-anwb/nieuws/2020/augustus/winsum-allermooiste-dorp-van-nederland" target="_blank" rel="noreferrer">ANWB — Winsum allermooiste dorp</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/locaties/736440390/vesting-bourtange" target="_blank" rel="noreferrer">Visit Groningen — Vesting Bourtange</a></li>
+          <li><a href="https://www.groningen.nl/forensen" target="_blank" rel="noreferrer">Groningen.nl — Haren en dorpen rond de stad</a></li>
+          <li><a href="https://museumnienoord.nl/de-collectie/" target="_blank" rel="noreferrer">Museum Nienoord — Nationale rijtuigencollectie</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/plekken/westerkwartier/de-mooiste-dorpen-van-het-westerkwartier" target="_blank" rel="noreferrer">Visit Groningen — Zuidhorn en Aduard</a></li>
         </ul>
       </div>
     </dialog>
