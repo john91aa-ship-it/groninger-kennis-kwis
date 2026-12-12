@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#143d35" />
+    <meta name="application-name" content="Groninger Kennis Kwis" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Groninger Kwis" />
+    <meta
+      name="description"
+      content="Kies Niekerk, Hoogkerk of Groningen en test je lokale kennis. Scoor minstens een 7 en verdien je persoonlijke diploma."
+    />
+    <title>De Groninger Kennis Kwis</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game">Naar de kwis</a>
+
+    <header class="topbar">
+      <a class="brand" href="#" data-home aria-label="Terug naar het begin">
+        <span class="brand-badge">GK</span>
+        <span class="brand-copy">GRONINGER<br /><strong>KENNIS KWIS</strong></span>
+      </a>
+      <div class="top-meta">
+        <span class="postal" data-top-place>3 ROUTES</span>
+        <button class="app-action" type="button" data-share-app>
+          <span class="desktop-label">Deel de app</span><span class="mobile-label">Delen</span>
+        </button>
+        <button class="install-button" type="button" data-install-app>
+          <span class="desktop-label">Installeer app</span><span class="mobile-label">Installeer</span>
+        </button>
+        <button class="facts-button" type="button" data-open-facts>
+          <span class="desktop-label">Feitjes & bronnen</span><span class="mobile-label">Bronnen</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="game" class="game-shell">
+      <section class="screen start-screen is-active" data-screen="start" aria-labelledby="start-title">
+        <div class="start-copy">
+          <p class="eyebrow">NIEKERK · HOOGKERK · GRONINGEN</p>
+          <h1 id="start-title">Waar ben jij<br /><em>thuis in?</em></h1>
+          <p class="intro">
+            Vul je naam in, kies je plaats en speel tien lokale vragen. Met minstens zeven goede
+            antwoorden verdien je een persoonlijk kennisdiploma.
+          </p>
+
+          <form class="start-form" data-start-form novalidate>
+            <label for="player-name">Jouw naam <span aria-hidden="true">*</span></label>
+            <div class="start-input-row">
+              <input
+                id="player-name"
+                name="player-name"
+                type="text"
+                maxlength="40"
+                autocomplete="name"
+                placeholder="Vul je naam in"
+                aria-describedby="name-help name-error"
+                required
+              />
+            </div>
+            <p class="field-help" id="name-help">Je naam komt op het diploma als je slaagt.</p>
+            <p class="field-error" id="name-error" data-name-error aria-live="polite"></p>
+
+            <fieldset class="place-picker">
+              <legend>Kies je kennisroute <span aria-hidden="true">*</span></legend>
+              <div class="place-grid">
+                <label class="place-card">
+                  <input type="radio" name="place" value="niekerk" required />
+                  <span class="place-type">DORP</span>
+                  <strong>Niekerk</strong>
+                  <small>Westerkwartier</small>
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="place-card">
+                  <input type="radio" name="place" value="hoogkerk" required />
+                  <span class="place-type">DORP</span>
+                  <strong>Hoogkerk</strong>
+                  <small>Aan de stad</small>
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="place-card">
+                  <input type="radio" name="place" value="groningen" required />
+                  <span class="place-type">STAD</span>
+                  <strong>Groningen</strong>
+                  <small>Stad</small>
+                  <i aria-hidden="true"></i>
+                </label>
+              </div>
+              <p class="field-error" data-place-error aria-live="polite"></p>
+            </fieldset>
+
+            <button class="primary-button start-button" type="submit">Start mijn kwis</button>
+          </form>
+
+          <div class="game-stats" aria-label="Kwisdetails">
+            <span>10 vragen per plaats</span>
+            <span>7 goed = diploma</span>
+            <span>± 3 minuten</span>
+          </div>
+        </div>
+
+        <div class="village-art" aria-hidden="true">
+          <div class="sun-disc"></div>
+          <div class="city-tower tower-one"></div>
+          <div class="city-tower tower-two"></div>
+          <div class="church">
+            <div class="church-tower"><i></i></div>
+            <div class="church-nave"></div>
+          </div>
+          <div class="land land-back"></div>
+          <div class="land land-front"></div>
+          <div class="road"></div>
+          <p class="art-label">Van middeleeuwse kerken tot d’Olle Grieze.</p>
+        </div>
+      </section>
+
+      <section class="screen quiz-screen" data-screen="quiz" aria-labelledby="question-title">
+        <div class="quiz-wrap">
+          <div class="quiz-hud">
+            <div class="progress-copy">
+              <span><b data-route-name>NIEKERK</b> · VRAAG <b data-question-number>1</b> VAN 10</span>
+              <span class="live-score"><b data-score>0</b> goed</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" data-progress></div>
+            </div>
+          </div>
+
+          <article class="question-card">
+            <div class="question-main">
+              <p class="category" data-category>DORPSGESCHIEDENIS</p>
+              <h2 id="question-title" data-question>De vraag komt hier.</h2>
+              <div class="answers" data-answers></div>
+            </div>
+
+            <aside class="fact-panel" data-fact-panel aria-live="polite">
+              <div class="fact-idle">
+                <span class="thinking-mark">?</span>
+                <p>Kies een antwoord. Daarna krijg je meteen het verhaal erachter.</p>
+              </div>
+              <div class="feedback" data-feedback hidden>
+                <p class="feedback-label" data-feedback-label>GOED!</p>
+                <h3 data-feedback-title>Dat wist je.</h3>
+                <p data-feedback-copy></p>
+                <button class="next-button" type="button" data-next>Volgende vraag</button>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen result-screen" data-screen="result" aria-labelledby="result-title">
+        <div class="confetti" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="result-wrap">
+          <div class="score-medal" data-score-medal style="--score-angle: 0deg">
+            <div><strong data-final-score>0</strong><span>/ 10</span></div>
+          </div>
+          <div class="result-copy">
+            <p class="eyebrow">DE UITSLAG VAN <span data-result-route>NIEKERK</span></p>
+            <h2 id="result-title"><span data-result-name>Jij</span> bent een<br /><em data-rank>kenniskenner</em></h2>
+            <p data-result-message>Een keurige score en een hoofd vol nieuwe lokale feitjes.</p>
+            <div class="diploma-callout" data-diploma-callout hidden>
+              <span aria-hidden="true">✓</span>
+              <p><strong>Geslaagd!</strong> Je persoonlijke diploma staat klaar.</p>
+            </div>
+            <p class="high-score" data-high-score></p>
+            <div class="result-actions">
+              <button class="primary-button light" type="button" data-open-diploma hidden>Bekijk mijn diploma</button>
+              <button class="secondary-button" type="button" data-restart>Zelfde route opnieuw</button>
+              <button class="secondary-button" type="button" data-choose-route>Kies een andere plaats</button>
+              <button class="secondary-button" type="button" data-share>Deel mijn score</button>
+            </div>
+            <p class="share-status" data-share-status aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="result-facts">
+          <p>Drie dingen om te onthouden:</p>
+          <ul data-result-facts></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="legal-footer">
+      <p>© 2026 De Groninger Kennis Kwis. Alle rechten voorbehouden.</p>
+      <div>
+        <button type="button" data-open-terms>Voorwaarden & privacy</button>
+        <a data-contact-email href="#" hidden>Contact</a>
+      </div>
+    </footer>
+
+    <dialog class="diploma-dialog" data-diploma-dialog>
+      <article class="diploma" id="diploma">
+        <div class="diploma-border">
+          <p class="diploma-kicker">GRONINGER KENNIS KWIS</p>
+          <h2>Diploma</h2>
+          <p class="diploma-awarded">met lokale trots uitgereikt aan</p>
+          <p class="diploma-name" data-diploma-name>Naam</p>
+          <p class="diploma-copy">
+            voor het succesvol voltooien van de<br />
+            <strong><span data-diploma-route>Niekerk</span> Kennis Kwis</strong>
+          </p>
+          <div class="diploma-score"><strong data-diploma-score>7</strong><span>van de 10 vragen goed</span></div>
+          <div class="diploma-footer">
+            <div><span>Datum</span><strong data-diploma-date></strong></div>
+            <div class="diploma-seal"><b>GK</b><small>GESLAAGD</small></div>
+            <div><span>Diplomanummer</span><strong data-diploma-id></strong></div>
+          </div>
+        </div>
+      </article>
+      <div class="diploma-actions">
+        <button class="secondary-button dark" type="button" data-close-diploma>Sluiten</button>
+        <button class="primary-button" type="button" data-print-diploma>Print of bewaar als pdf</button>
+      </div>
+    </dialog>
+
+    <dialog class="install-dialog" data-install-dialog>
+      <div class="install-head">
+        <span class="install-icon" aria-hidden="true">GK</span>
+        <div>
+          <p class="eyebrow">ZONDER APP STORE OF PLAY STORE</p>
+          <h2>Zet de kwis op je beginscherm</h2>
+        </div>
+      </div>
+      <div class="install-steps">
+        <article>
+          <span>Android</span>
+          <h3>Open in Chrome</h3>
+          <p>Kies in het browsermenu <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</p>
+        </article>
+        <article>
+          <span>iPhone & iPad</span>
+          <h3>Open in Safari</h3>
+          <p>Tik op de deelknop, kies <strong>Zet op beginscherm</strong> en daarna <strong>Voeg toe</strong>.</p>
+        </article>
+      </div>
+      <p class="install-note">De app is gratis, werkt ook na een korte internetstoring en ontvangt automatisch de nieuwste versie.</p>
+      <button class="primary-button" type="button" data-close-install>Begrepen</button>
+    </dialog>
+
+    <div class="app-toast" data-app-toast role="status" aria-live="polite"></div>
+
+    <dialog class="terms-dialog" data-terms-dialog>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">DUIDELIJK & EERLIJK</p>
+          <h2>Voorwaarden en privacy</h2>
+        </div>
+        <button class="close-button" type="button" data-close-terms>Sluiten</button>
+      </div>
+      <div class="terms-content">
+        <section>
+          <h3>Gebruik van de app</h3>
+          <p>De Groninger Kennis Kwis is een gratis, informatieve spelapp. De vragen en toelichtingen zijn met zorg samengesteld uit de genoemde bronnen, maar kunnen in de loop van de tijd veranderen of aangevuld worden.</p>
+        </section>
+        <section>
+          <h3>Diploma</h3>
+          <p>Het kennisdiploma is een speelse beloning voor het behalen van de kwis. Het is geen officieel onderwijsdiploma, certificaat of bewijs van bevoegdheid.</p>
+        </section>
+        <section>
+          <h3>Jouw gegevens</h3>
+          <p>De ingevulde naam wordt alleen op jouw apparaat gebruikt om de uitslag en het diploma te tonen. De app verstuurt of bewaart deze naam niet op een externe server. Topscores worden uitsluitend lokaal in de browser opgeslagen.</p>
+        </section>
+        <section>
+          <h3>Installatie en offline gebruik</h3>
+          <p>Als je de app op je beginscherm zet, bewaart de browser noodzakelijke appbestanden op het apparaat. Je kunt deze gegevens verwijderen door de app of de websitegegevens via je browserinstellingen te wissen.</p>
+        </section>
+        <section>
+          <h3>Auteursrecht</h3>
+          <p>De vormgeving, teksten en spelopzet van deze app mogen niet zonder toestemming worden gekopieerd of commercieel hergebruikt. Links naar de openbare app mogen vrij worden gedeeld.</p>
+        </section>
+        <section>
+          <h3>Contact</h3>
+          <p data-terms-contact>Een openbaar contactadres wordt toegevoegd.</p>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="facts-dialog" data-facts-dialog>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">GEEN BROODJE-AAPVERHALEN</p>
+          <h2>De feiten achter de vragen</h2>
+        </div>
+        <button class="close-button" type="button" data-close-facts aria-label="Sluiten">Sluiten</button>
+      </div>
+
+      <div class="fact-list">
+        <article><span>Niekerk</span><p>Een middeleeuws wegdorp met een tufstenen kerkschip van rond 1200.</p></article>
+        <article><span>Hoogkerk</span><p>Genoemd naar zijn hogere ligging en in 1370 aangeduid als “Alta Ecclesia”.</p></article>
+        <article><span>Groningen</span><p>Bekend uit een giftbrief van 1040 en universiteitsstad sinds 1614.</p></article>
+        <article><span>Diploma</span><p>Je slaagt met minimaal 7 van de 10 vragen goed.</p></article>
+      </div>
+
+      <div class="sources">
+        <h3>Bronnen per route</h3>
+        <p><strong>Niekerk</strong></p>
+        <ul>
+          <li><a href="https://www.dbnl.org/tekst/sten009monu04_01/sten009monu04_01_0077.php" target="_blank" rel="noreferrer">Monumenten in Nederland — Niekerk</a></li>
+          <li><a href="https://groningerdorpen.nl/nieuws/leukste-dorp-van-groningen-zoekt-beheerder-dorpshuis-2/" target="_blank" rel="noreferrer">Groninger Dorpen — Leukste dorp</a></li>
+          <li><a href="https://www.westerkwartier.nl/feiten-en-cijfers" target="_blank" rel="noreferrer">Gemeente Westerkwartier — Feiten en cijfers</a></li>
+        </ul>
+        <p><strong>Hoogkerk</strong></p>
+        <ul>
+          <li><a href="https://erfgoed.groningen.nl/sites/default/files/documents/9.3.2-Hoogkerk.pdf" target="_blank" rel="noreferrer">Gemeente Groningen Erfgoed — Hoogkerk</a></li>
+          <li><a href="https://www.kunstpuntgroningen.nl/wijk/hoogkerk/" target="_blank" rel="noreferrer">Kunstpunt Groningen — Hoogkerk</a></li>
+          <li><a href="https://gemeenteraad.groningen.nl/Documenten/Document/3-Vaststelling-bestemmingsplan-Hoogkerk-Zuid-toelichting-en-regels-1.pdf" target="_blank" rel="noreferrer">Gemeente Groningen — Hoogkerk-Zuid</a></li>
+        </ul>
+        <p><strong>Groningen</strong></p>
+        <ul>
+          <li><a href="https://erfgoed.groningen.nl/geschiedenis/geschiedenis-van-groningen" target="_blank" rel="noreferrer">Erfgoed Groningen — Geschiedenis van Groningen</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/plekken/stad/martinitoren" target="_blank" rel="noreferrer">Visit Groningen — Martinitoren</a></li>
+          <li><a href="https://www.rug.nl/museum/history/university-of-groningen/1614-1815" target="_blank" rel="noreferrer">Rijksuniversiteit Groningen — Geschiedenis</a></li>
+          <li><a href="https://groningermuseum.nl/museum-gebouw" target="_blank" rel="noreferrer">Groninger Museum — Gebouw</a></li>
+          <li><a href="https://forum.nl/nl/info/forum" target="_blank" rel="noreferrer">Forum Groningen — Het Forum</a></li>
+        </ul>
+      </div>
+    </dialog>
+  </body>
+</html>

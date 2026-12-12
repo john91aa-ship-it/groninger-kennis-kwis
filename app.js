@@ -1,0 +1,398 @@
+const quizzes = {
+  niekerk: {
+    label: "Niekerk",
+    short: "NK",
+    highlights: [
+      "Het kerkschip stamt van rond 1200.",
+      "De oude bebouwing groeide langs de Zandumerweg.",
+      "Niekerk werd in 2013 het Leukste dorp van Groningen.",
+    ],
+    questions: [
+      { category: "NU OP DE KAART", question: "Bij welke gemeente hoort Niekerk tegenwoordig?", options: ["Westerkwartier", "Het Hogeland", "Noordenveld", "Westerwolde"], answer: "Westerkwartier", fact: "De gemeente Westerkwartier ontstond in 2019 uit Grootegast, Leek, Marum, Zuidhorn en een deel van Winsum." },
+      { category: "DORPSROEM", question: "Welke trotse titel kreeg Niekerk in 2013?", options: ["Leukste dorp van Groningen", "Groenste dorp van Nederland", "Oudste dorp van Groningen", "Beste brinkdorp van het Noorden"], answer: "Leukste dorp van Groningen", fact: "Geen dorpspraat: in 2013 werd Niekerk echt verkozen tot het Leukste dorp van Groningen." },
+      { category: "DORPSVORM", question: "Wat voor soort dorp is Niekerk van oorsprong?", options: ["Een wegdorp", "Een vissersdorp", "Een vestingstad", "Een havendorp"], answer: "Een wegdorp", fact: "Niekerk ontstond in de middeleeuwen als wegdorp op een zandige hoogte in een oorspronkelijk venige omgeving." },
+      { category: "HELE OUDE DOOS", question: "Wanneer wordt Niekerk voor het eerst in bronnen genoemd?", options: ["Eind 14e eeuw", "Begin 17e eeuw", "Rond 1800", "Na 1900"], answer: "Eind 14e eeuw", fact: "De eerste bekende vermelding komt uit het einde van de 14e eeuw. Het dorp heeft dus al flink wat verhalen verzameld." },
+      { category: "BUREN & FAMILIE", question: "Welk dorp wordt het ‘moederdorp’ van Niekerk genoemd?", options: ["Oldekerk", "Grootegast", "Sebaldeburen", "Lutjegast"], answer: "Oldekerk", fact: "In de late middeleeuwen werd Niekerk zelfs belangrijker dan het moederdorp Oldekerk." },
+      { category: "STRAATWIJS", question: "Langs welke weg concentreerde de oude dorpsbebouwing zich?", options: ["Zandumerweg", "Hoofdstraat", "Provincialeweg", "Kerkweg"], answer: "Zandumerweg", fact: "De historische bebouwing van het dorp concentreerde zich langs de Zandumerweg." },
+      { category: "DE DORPSKERK", question: "Uit ongeveer welk jaar stamt het schip van de dorpskerk?", options: ["Rond 1200", "Rond 1450", "Rond 1700", "Rond 1900"], answer: "Rond 1200", fact: "Het schip van de romaanse dorpskerk stamt van rond 1200. De toren volgde in de 13e eeuw." },
+      { category: "STEENGOED", question: "Van welk materiaal is het oude kerkschip volledig gemaakt?", options: ["Tufsteen", "Veldkeien", "Zandsteen", "Hout"], answer: "Tufsteen", fact: "Het schip is nog helemaal van tufsteen. In de toren zijn later afwisselende lagen tuf- en baksteen gebruikt." },
+      { category: "BINNENKIJKEN", question: "Uit welk jaar komt de gesneden preekstoel in de kerk?", options: ["1705", "1568", "1842", "1967"], answer: "1705", fact: "De gesneden preekstoel uit 1705 werd gemaakt door Allert Meijer en Jan de Rijk." },
+      { category: "MIDDEN IN HET DORP", question: "Hoe heet het dorpshuis voor Oldekerk, Niekerk en Faan?", options: ["De Rotonde", "Het Kompas", "De Schakel", "De Gast"], answer: "De Rotonde", fact: "Dorpshuis De Rotonde speelt een centrale rol voor Oldekerk, Niekerk en Faan — onder meer rond de feestweek in augustus." },
+    ],
+  },
+  hoogkerk: {
+    label: "Hoogkerk",
+    short: "HK",
+    highlights: [
+      "De naam verwijst naar de hogere ligging op een zandrug.",
+      "De suikerfabriek opende in 1896.",
+      "Hoogkerk was tot 1969 een zelfstandige gemeente.",
+    ],
+    questions: [
+      { category: "NAAM & LANDSCHAP", question: "Waar dankt Hoogkerk zijn naam aan?", options: ["De hogere ligging", "Een hoge kerktoren", "Een hoge brug", "Een familienaam"], answer: "De hogere ligging", fact: "Hoogkerk ligt op een zandrug, een uitloper van de Hondsrug. De hogere ligging dan het land eromheen gaf het dorp zijn naam." },
+      { category: "LATIJNSE LES", question: "Met welke Latijnse naam werd Hoogkerk in 1370 aangeduid?", options: ["Alta Ecclesia", "Magna Villa", "Horta Regis", "Aqua Groninga"], answer: "Alta Ecclesia", fact: "In een oorkonde uit 1370 staat de naam ‘Alta Ecclesia’: letterlijk de hoge kerk." },
+      { category: "DE OUDE KERN", question: "Rond wanneer werd op de huidige plek de eerste kerk gesticht?", options: ["Rond 1200", "Rond 1500", "Rond 1750", "Rond 1900"], answer: "Rond 1200", fact: "Rond 1200 werd op de huidige plek van de Hervormde kerk een kerk gesticht. De oudste kern ligt rond de Kerkstraat." },
+      { category: "AAN HET WATER", question: "Aan welk kanaal ligt het oude Hoogkerk?", options: ["Hoendiep", "Winschoterdiep", "Damsterdiep", "Boterdiep"], answer: "Hoendiep", fact: "De oude dorpskern ligt waar de Zuiderweg en het Hoendiep elkaar kruisen. Het Hoendiep was ooit een belangrijke trekvaart naar Friesland." },
+      { category: "ZOETE HISTORIE", question: "In welk jaar werd de bekende beetwortelsuikerfabriek opgericht?", options: ["1896", "1811", "1932", "1969"], answer: "1896", fact: "De Noord-Nederlandsche Beetwortelsuikerfabriek werd in 1896 opgericht en bepaalde sterk de groei en het aanzicht van Hoogkerk." },
+      { category: "INDUSTRIEDORP", question: "Hoe heette de strokartonfabriek die zich in 1913 in Hoogkerk vestigde?", options: ["De Halm", "De Ploeg", "De Strokorf", "De Woldzoom"], answer: "De Halm", fact: "Strokartonfabriek De Halm vestigde zich in 1913. Daarna werd de Halmbuurt met arbeiderswoningen gebouwd." },
+      { category: "OP HET SPOOR", question: "In welk jaar kwam de spoorlijn Groningen–Leeuwarden langs Hoogkerk?", options: ["1866", "1795", "1914", "1957"], answer: "1866", fact: "De aanleg van de spoorlijn Leeuwarden–Groningen in 1866 was belangrijk voor de latere groei van Hoogkerk." },
+      { category: "EIGEN GEMEENTE", question: "In welke periode was Hoogkerk een zelfstandige gemeente?", options: ["1811–1969", "1600–1700", "1848–1912", "1900–2019"], answer: "1811–1969", fact: "Hoogkerk was van 1811 tot 1969 een zelfstandige gemeente en omvatte ook Leegkerk en Dorkwerd." },
+      { category: "BIJ DE STAD", question: "In welk jaar werd Hoogkerk onderdeel van de gemeente Groningen?", options: ["1969", "1912", "1945", "1988"], answer: "1969", fact: "In 1969 werd Hoogkerk bij Groningen gevoegd. Een deel, het huidige Kostverloren, was al in 1912 geannexeerd." },
+      { category: "WEGWIJS", question: "Wat was bijzonder aan de Zuiderweg die in 1927 werd aangelegd?", options: ["Het was de eerste betonweg van Nederland", "Het was de eerste snelweg", "Er reed de eerste tram", "Hij was alleen voor fietsen"], answer: "Het was de eerste betonweg van Nederland", fact: "De Zuiderweg werd in 1927 vervangen door een betonweg — volgens het gemeentelijke erfgoedonderzoek de eerste van Nederland." },
+    ],
+  },
+  groningen: {
+    label: "Groningen",
+    short: "STAD",
+    highlights: [
+      "De stad wordt genoemd in een giftbrief uit 1040.",
+      "De Martinitoren is 97 meter hoog.",
+      "De universiteit werd opgericht in 1614.",
+    ],
+    questions: [
+      { category: "OUD PAPIER", question: "Uit welk jaar komt het vroegst bekende document dat Groningen noemt?", options: ["1040", "1215", "1492", "1614"], answer: "1040", fact: "In een giftbrief uit 1040 schonk de Duitse koning Hendrik III de stad aan de bisschop van Utrecht." },
+      { category: "UNIVERSITEITSSTAD", question: "In welk jaar werd de Groningse universiteit opgericht?", options: ["1614", "1040", "1815", "1914"], answer: "1614", fact: "De universiteit werd in 1614 opgericht door de Staten van Groningen en Ommelanden en opende op 23 augustus." },
+      { category: "D’OLLE GRIEZE", question: "Hoe hoog is de Martinitoren?", options: ["97 meter", "72 meter", "114 meter", "45 meter"], answer: "97 meter", fact: "De Martinitoren is 97 meter hoog en nog altijd het hoogste gebouw van de stad." },
+      { category: "BIJNAAM", question: "Wat is de bekende bijnaam van de Martinitoren?", options: ["d’Olle Grieze", "de Hoge Heer", "de Stadspieker", "de Grunneger Reus"], answer: "d’Olle Grieze", fact: "Groningers noemen hun Martinitoren liefkozend d’Olle Grieze: de oude grijze." },
+      { category: "KLIMWERK", question: "Hoeveel stenen treden telt de beklimming van de Martinitoren ongeveer?", options: ["Bijna 300", "Precies 100", "Meer dan 600", "Ongeveer 40"], answer: "Bijna 300", fact: "De toren heeft bijna 300 stenen traptreden. De eerste omgang buiten ligt op 39 meter hoogte." },
+      { category: "BIJ HET STATION", question: "In welk jaar werd het Peerd van Ome Loeks gemaakt?", options: ["1959", "1896", "1910", "1994"], answer: "1959", fact: "Kunstenaar Jan de Baat maakte het beeld in 1959. Het staat op het stationsplein en verwijst naar een bekend Gronings volksliedje." },
+      { category: "GROENE GESCHIEDENIS", question: "Wat lag vroeger op de plek van het Noorderplantsoen?", options: ["Verdedigingswallen", "Een vliegveld", "Een zeehaven", "Een klooster"], answer: "Verdedigingswallen", fact: "Het Noorderplantsoen ligt op de plek van 17e-eeuwse vestingwerken. Oude grachten en wallen werden onderdeel van het park." },
+      { category: "MUSEUMEILAND", question: "Wanneer opende het huidige gebouw van het Groninger Museum?", options: ["1994", "1874", "2001", "2019"], answer: "1994", fact: "Het postmoderne museumgebouw op het eiland tussen station en binnenstad opende in 1994." },
+      { category: "NIEUWE MARKT", question: "Op welke datum opende Forum Groningen voor het publiek?", options: ["29 november 2019", "1 januari 2000", "14 juli 1614", "5 mei 1994"], answer: "29 november 2019", fact: "Forum Groningen opende op 29 november 2019. Het ontwerp is van NL Architects." },
+      { category: "UITZICHT", question: "Hoe hoog is het dakterras van Forum Groningen?", options: ["45 meter", "97 meter", "29 meter", "70 meter"], answer: "45 meter", fact: "Het Forum is 45 meter hoog, telt tien verdiepingen en heeft bovenop een openbaar dakterras." },
+    ],
+  },
+};
+
+const screens = {
+  start: document.querySelector('[data-screen="start"]'),
+  quiz: document.querySelector('[data-screen="quiz"]'),
+  result: document.querySelector('[data-screen="result"]'),
+};
+
+const startForm = document.querySelector("[data-start-form]");
+const playerInput = document.querySelector("#player-name");
+const nameError = document.querySelector("[data-name-error]");
+const placeError = document.querySelector("[data-place-error]");
+const questionNumber = document.querySelector("[data-question-number]");
+const scoreText = document.querySelector("[data-score]");
+const progress = document.querySelector("[data-progress]");
+const category = document.querySelector("[data-category]");
+const questionText = document.querySelector("[data-question]");
+const answers = document.querySelector("[data-answers]");
+const factPanel = document.querySelector("[data-fact-panel]");
+const factIdle = document.querySelector(".fact-idle");
+const feedback = document.querySelector("[data-feedback]");
+const feedbackLabel = document.querySelector("[data-feedback-label]");
+const feedbackTitle = document.querySelector("[data-feedback-title]");
+const feedbackCopy = document.querySelector("[data-feedback-copy]");
+const nextButton = document.querySelector("[data-next]");
+const factsDialog = document.querySelector("[data-facts-dialog]");
+const diplomaDialog = document.querySelector("[data-diploma-dialog]");
+const installDialog = document.querySelector("[data-install-dialog]");
+const termsDialog = document.querySelector("[data-terms-dialog]");
+const installButton = document.querySelector("[data-install-app]");
+const appToast = document.querySelector("[data-app-toast]");
+const PUBLIC_CONTACT_EMAIL = "john91aa@gmail.com";
+
+let current = 0;
+let score = 0;
+let player = "";
+let selectedPlace = "niekerk";
+let activeQuiz = quizzes.niekerk;
+let locked = false;
+let deferredInstallPrompt = null;
+let toastTimer = null;
+
+function showToast(message) {
+  appToast.textContent = message;
+  appToast.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => appToast.classList.remove("is-visible"), 3200);
+}
+
+function showScreen(name) {
+  Object.entries(screens).forEach(([key, screen]) => screen.classList.toggle("is-active", key === name));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapWith = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swapWith]] = [copy[swapWith], copy[index]];
+  }
+  return copy;
+}
+
+function renderQuestion() {
+  locked = false;
+  const item = activeQuiz.questions[current];
+  questionNumber.textContent = String(current + 1);
+  scoreText.textContent = String(score);
+  progress.style.width = `${((current + 1) / activeQuiz.questions.length) * 100}%`;
+  category.textContent = item.category;
+  questionText.textContent = item.question;
+  document.querySelector("[data-route-name]").textContent = activeQuiz.label.toLocaleUpperCase("nl-NL");
+  document.querySelector("[data-top-place]").textContent = activeQuiz.short;
+  answers.replaceChildren();
+  factPanel.classList.remove("is-correct", "is-wrong");
+  factIdle.hidden = false;
+  feedback.hidden = true;
+
+  shuffled(item.options).forEach((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer-button";
+    button.dataset.answer = option;
+    const letter = document.createElement("span");
+    letter.className = "answer-letter";
+    letter.textContent = String.fromCharCode(65 + index);
+    const label = document.createElement("span");
+    label.textContent = option;
+    button.append(letter, label);
+    button.addEventListener("click", () => answerQuestion(button, option));
+    answers.append(button);
+  });
+}
+
+function answerQuestion(selectedButton, selectedAnswer) {
+  if (locked) return;
+  locked = true;
+  const item = activeQuiz.questions[current];
+  const correct = selectedAnswer === item.answer;
+  if (correct) score += 1;
+  scoreText.textContent = String(score);
+
+  answers.querySelectorAll("button").forEach((button) => {
+    button.disabled = true;
+    if (button.dataset.answer === item.answer) button.classList.add("is-correct");
+  });
+  if (!correct) selectedButton.classList.add("is-wrong");
+
+  factIdle.hidden = true;
+  feedback.hidden = false;
+  factPanel.classList.add(correct ? "is-correct" : "is-wrong");
+  feedbackLabel.textContent = correct ? "GOED!" : "NET NAAST!";
+  feedbackTitle.textContent = correct ? "Dat zit wel snor." : `Het was: ${item.answer}.`;
+  feedbackCopy.textContent = item.fact;
+  nextButton.textContent = current === activeQuiz.questions.length - 1 ? "Bekijk mijn uitslag" : "Volgende vraag";
+  nextButton.focus();
+}
+
+function getRank(result) {
+  if (result === 10) return [`${activeQuiz.label}-legende`, "Een foutloze ronde. Jij mag jezelf met recht een wandelende lokale encyclopedie noemen."];
+  if (result >= 8) return [`${activeQuiz.label}-expert`, "Een uitstekende score. Jouw diploma is meer dan verdiend."];
+  if (result >= 7) return [`${activeQuiz.label}-kenner`, "Geslaagd! Je kent de plaats goed genoeg voor een persoonlijk kennisdiploma."];
+  if (result >= 4) return ["nieuwsgierige Groninger", "Je bent goed op weg. Nog een ronde en dat diploma komt binnen bereik."];
+  return ["lokale verkenner", "Nog geen diploma, maar wel tien lokale verhalen rijker. Probeer het gerust opnieuw."];
+}
+
+function certificateId(name) {
+  const compact = name.toLocaleUpperCase("nl-NL").replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "X");
+  const date = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+  return `${activeQuiz.short}-${date}-${score}${compact}`;
+}
+
+function fillDiploma() {
+  document.querySelector("[data-diploma-name]").textContent = player;
+  document.querySelector("[data-diploma-route]").textContent = activeQuiz.label;
+  document.querySelector("[data-diploma-score]").textContent = String(score);
+  document.querySelector("[data-diploma-date]").textContent = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  document.querySelector("[data-diploma-id]").textContent = certificateId(player);
+}
+
+function renderResult() {
+  const [rank, message] = getRank(score);
+  const passed = score >= 7;
+  document.querySelector("[data-final-score]").textContent = String(score);
+  document.querySelector("[data-result-name]").textContent = player;
+  document.querySelector("[data-result-route]").textContent = activeQuiz.label.toLocaleUpperCase("nl-NL");
+  document.querySelector("[data-rank]").textContent = rank;
+  document.querySelector("[data-result-message]").textContent = message;
+  document.querySelector("[data-score-medal]").style.setProperty("--score-angle", `${score * 36}deg`);
+  document.querySelector("[data-open-diploma]").hidden = !passed;
+  document.querySelector("[data-diploma-callout]").hidden = !passed;
+
+  const factList = document.querySelector("[data-result-facts]");
+  factList.replaceChildren(...activeQuiz.highlights.map((fact) => {
+    const item = document.createElement("li");
+    item.textContent = fact;
+    return item;
+  }));
+
+  let highScore = score;
+  let isRecord = false;
+  try {
+    const key = `groninger-kwis-high-score-${selectedPlace}`;
+    const previous = Number(localStorage.getItem(key) || 0);
+    highScore = Math.max(previous, score);
+    isRecord = score > previous;
+    localStorage.setItem(key, String(highScore));
+  } catch {
+    highScore = score;
+  }
+  document.querySelector("[data-high-score]").textContent = isRecord
+    ? `Nieuwe topscore voor ${activeQuiz.label} — lokaal opgeslagen.`
+    : `Jouw topscore voor ${activeQuiz.label}: ${highScore} van 10.`;
+  if (passed) fillDiploma();
+  showScreen("result");
+}
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  activeQuiz = quizzes[selectedPlace];
+  document.body.dataset.route = selectedPlace;
+  showScreen("quiz");
+  renderQuestion();
+}
+
+function validateStart() {
+  player = playerInput.value.trim().replace(/\s+/g, " ").slice(0, 40);
+  const placeChoice = startForm.querySelector('input[name="place"]:checked');
+  nameError.textContent = "";
+  placeError.textContent = "";
+  playerInput.removeAttribute("aria-invalid");
+
+  if (!player) {
+    nameError.textContent = "Vul eerst je naam in.";
+    playerInput.setAttribute("aria-invalid", "true");
+    playerInput.focus();
+    return false;
+  }
+  if (!placeChoice) {
+    placeError.textContent = "Kies Niekerk, Hoogkerk of Groningen.";
+    startForm.querySelector('input[name="place"]').focus();
+    return false;
+  }
+  selectedPlace = placeChoice.value;
+  return true;
+}
+
+startForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (validateStart()) startQuiz();
+});
+
+playerInput.addEventListener("input", () => {
+  if (playerInput.value.trim()) {
+    nameError.textContent = "";
+    playerInput.removeAttribute("aria-invalid");
+  }
+});
+
+startForm.querySelectorAll('input[name="place"]').forEach((radio) => {
+  radio.addEventListener("change", () => { placeError.textContent = ""; });
+});
+
+nextButton.addEventListener("click", () => {
+  current += 1;
+  if (current >= activeQuiz.questions.length) renderResult();
+  else renderQuestion();
+});
+
+document.querySelector("[data-restart]").addEventListener("click", startQuiz);
+document.querySelector("[data-choose-route]").addEventListener("click", () => {
+  document.querySelector("[data-top-place]").textContent = "3 ROUTES";
+  showScreen("start");
+});
+document.querySelector("[data-home]").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector("[data-top-place]").textContent = "3 ROUTES";
+  showScreen("start");
+});
+
+document.querySelector("[data-open-facts]").addEventListener("click", () => factsDialog.showModal());
+document.querySelector("[data-close-facts]").addEventListener("click", () => factsDialog.close());
+document.querySelector("[data-open-diploma]").addEventListener("click", () => diplomaDialog.showModal());
+document.querySelector("[data-close-diploma]").addEventListener("click", () => diplomaDialog.close());
+document.querySelector("[data-print-diploma]").addEventListener("click", () => window.print());
+document.querySelector("[data-close-install]").addEventListener("click", () => installDialog.close());
+document.querySelector("[data-open-terms]").addEventListener("click", () => termsDialog.showModal());
+document.querySelector("[data-close-terms]").addEventListener("click", () => termsDialog.close());
+
+[factsDialog, diplomaDialog, installDialog, termsDialog].forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    const rect = dialog.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) dialog.close();
+  });
+});
+
+document.querySelector("[data-share]").addEventListener("click", async () => {
+  const status = document.querySelector("[data-share-status]");
+  const diplomaText = score >= 7 ? " en verdiende een diploma" : "";
+  const text = `${player} scoorde ${score}/10 in de ${activeQuiz.label} Kennis Kwis${diplomaText}. Welke route kies jij?`;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "De Groninger Kennis Kwis", text, url: window.location.href });
+      status.textContent = "Je uitslag is gedeeld!";
+    } else {
+      await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+      status.textContent = "Je score en de link staan op je klembord.";
+    }
+  } catch (error) {
+    if (error?.name !== "AbortError") status.textContent = "Delen lukte niet. Kopieer de link uit de adresbalk.";
+  }
+});
+
+if (PUBLIC_CONTACT_EMAIL) {
+  const contactLink = document.querySelector("[data-contact-email]");
+  contactLink.href = `mailto:${PUBLIC_CONTACT_EMAIL}`;
+  contactLink.textContent = PUBLIC_CONTACT_EMAIL;
+  contactLink.hidden = false;
+  document.querySelector("[data-terms-contact]").innerHTML = `Neem contact op via <a href="mailto:${PUBLIC_CONTACT_EMAIL}">${PUBLIC_CONTACT_EMAIL}</a>.`;
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.classList.add("is-ready");
+});
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    installDialog.showModal();
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.classList.remove("is-ready");
+  if (choice.outcome === "accepted") showToast("De app wordt op je apparaat geïnstalleerd.");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+  showToast("De Groninger Kennis Kwis staat op je beginscherm.");
+});
+
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+  installButton.hidden = true;
+}
+
+document.querySelector("[data-share-app]").addEventListener("click", async () => {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  const text = "Speel de Groninger Kennis Kwis: kies Niekerk, Hoogkerk of Groningen en verdien een diploma.";
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "De Groninger Kennis Kwis", text, url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      showToast("De openbare link staat op je klembord.");
+    }
+  } catch (error) {
+    if (error?.name !== "AbortError") showToast("Delen lukte niet. Kopieer de link uit de adresbalk.");
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      showToast("Offline installatie is op dit apparaat niet beschikbaar.");
+    });
+  });
+}

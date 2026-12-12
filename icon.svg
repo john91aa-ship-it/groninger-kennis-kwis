@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Groninger Kennis Kwis">
+  <rect width="512" height="512" rx="112" fill="#143d35"/>
+  <circle cx="368" cy="142" r="78" fill="#f4c561"/>
+  <path d="M0 367C112 319 194 332 276 367c83 35 154 33 236-15v160H0Z" fill="#2e5b4f"/>
+  <path d="M0 421c107-39 202-35 295 8 75 35 147 35 217 2v81H0Z" fill="#0c2e28"/>
+  <circle cx="202" cy="222" r="130" fill="#fffaf0"/>
+  <circle cx="202" cy="222" r="112" fill="none" stroke="#c85c4e" stroke-width="6"/>
+  <text x="202" y="251" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-style="italic" fill="#143d35">GK</text>
+  <text x="202" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="7" fill="#c85c4e">KWIS</text>
+</svg>
