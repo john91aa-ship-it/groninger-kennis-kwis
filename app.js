@@ -211,6 +211,13 @@ const quizzes = {
   },
 };
 
+Object.assign(quizzes, window.EXTRA_QUIZZES || {});
+window.GRONINGER_QUIZZES = quizzes;
+
+// De oorspronkelijke spelmotor blijft hier bewaard voor bronhistorie.
+// De uitgebreide spelmotor in features.js neemt de bediening over.
+if (false) {
+
 const ROUTE_COUNT = Object.keys(quizzes).length;
 
 const screens = {
@@ -544,4 +551,5 @@ if ("serviceWorker" in navigator) {
       showToast("Offline installatie is op dit apparaat niet beschikbaar.");
     });
   });
+}
 }

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "De Groninger Kennis Kwis",
   "short_name": "Groninger Kwis",
-  "description": "Test je lokale kennis met tien routes over Groningen, Eemsdelta, Midden-Groningen en Eelde-Paterswolde en verdien een persoonlijk diploma.",
+  "description": "Speel 21 Groninger kennisroutes met plaatsvragen, dialect, beeldquiz, duels, tijdchallenge en een persoonlijk diploma.",
   "lang": "nl-NL",
   "start_url": "./",
   "scope": "./",

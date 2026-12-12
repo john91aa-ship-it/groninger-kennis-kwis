@@ -10,14 +10,16 @@
     <meta name="apple-mobile-web-app-title" content="Groninger Kwis" />
     <meta
       name="description"
-      content="Kies uit tien lokale kennisroutes over Groningen, Eemsdelta, Midden-Groningen en Eelde-Paterswolde. Scoor minstens een 7 en verdien je persoonlijke diploma."
+      content="Speel 21 Groninger kennisroutes met plaatsvragen, dialect, beeldquiz, duels, tijdchallenge, dagvraag en een persoonlijk diploma."
     />
     <title>De Groninger Kennis Kwis</title>
-    <link rel="manifest" href="manifest.webmanifest?v=7" />
+    <link rel="manifest" href="manifest.webmanifest?v=8" />
     <link rel="icon" href="icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="icon-180.png" />
-    <link rel="stylesheet" href="styles.css?v=7" />
-    <script defer src="app.js?v=7"></script>
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <script defer src="extra-routes.js?v=8"></script>
+    <script defer src="app.js?v=8"></script>
+    <script defer src="features.js?v=8"></script>
   </head>
   <body>
     <a class="skip-link" href="#game">Naar de kwis</a>
@@ -28,7 +30,7 @@
         <span class="brand-copy">GRONINGER<br /><strong>KENNIS KWIS</strong></span>
       </a>
       <div class="top-meta">
-        <span class="postal" data-top-place>10 ROUTES</span>
+        <span class="postal" data-top-place>21 ROUTES</span>
         <button class="app-action" type="button" data-share-app>
           <span class="desktop-label">Deel de app</span><span class="mobile-label">Delen</span>
         </button>
@@ -47,8 +49,8 @@
           <p class="eyebrow">VAN NIEKERK TOT DELFZIJL</p>
           <h1 id="start-title">Waar ben jij<br /><em>thuis in?</em></h1>
           <p class="intro">
-            Vul je naam in, kies je plaats en speel tien lokale vragen. Met minstens zeven goede
-            antwoorden verdien je een persoonlijk kennisdiploma.
+            Vul je naam in, kies een route en speel tien lokale vragen. Ga solo of speel een
+            dorpsduel, kies je niveau en verdien een persoonlijk kennisdiploma.
           </p>
 
           <form class="start-form" data-start-form novalidate>
@@ -67,6 +69,36 @@
             </div>
             <p class="field-help" id="name-help">Je naam komt op het diploma als je slaagt.</p>
             <p class="field-error" id="name-error" data-name-error aria-live="polite"></p>
+
+            <div class="player-two" data-player-two-wrap hidden>
+              <label for="player-two-name">Naam speler 2 <span aria-hidden="true">*</span></label>
+              <input id="player-two-name" name="player-two-name" type="text" maxlength="40" autocomplete="off" placeholder="Vul de tweede naam in" />
+            </div>
+
+            <section class="game-options" aria-labelledby="game-options-title">
+              <div class="option-heading">
+                <div>
+                  <span class="place-type">HOE WIL JE SPELEN?</span>
+                  <h2 id="game-options-title">Maak jouw ronde</h2>
+                </div>
+                <div class="quick-actions">
+                  <button type="button" class="mini-action" data-open-daily>Vraag van vandaag</button>
+                  <button type="button" class="mini-action" data-open-scoreboard>Scorebord</button>
+                  <button type="button" class="mini-action" data-open-map>Kies op kaart</button>
+                  <button type="button" class="mini-action" data-open-submit>Vraag insturen</button>
+                </div>
+              </div>
+              <div class="mode-grid">
+                <label class="mode-card"><input type="radio" name="game-mode" value="solo" checked /><span><b>Solo</b><small>Speel voor je eigen diploma</small></span></label>
+                <label class="mode-card"><input type="radio" name="game-mode" value="duel" /><span><b>Dorpsduel</b><small>Twee spelers, om de beurt</small></span></label>
+              </div>
+              <div class="setting-grid">
+                <label class="select-setting" for="difficulty"><span>Niveau</span><select id="difficulty"><option value="beginner">Makkelijk</option><option value="normal" selected>Normaal</option><option value="expert">Echte kenner</option></select></label>
+                <label class="switch-setting"><input id="timed-mode" type="checkbox" /><span><b>Tijdchallenge</b><small>90 seconden solo</small></span></label>
+                <label class="switch-setting"><input id="child-mode" type="checkbox" /><span><b>Kindermodus</b><small>Drie keuzes en 6/10 geslaagd</small></span></label>
+                <label class="switch-setting"><input id="sound-mode" type="checkbox" checked /><span><b>Geluid</b><small>Feestelijk goed-of-foutsignaal</small></span></label>
+              </div>
+            </section>
 
             <fieldset class="place-picker">
               <legend>Kies je kennisroute <span aria-hidden="true">*</span></legend>
@@ -141,6 +173,17 @@
                   <small>Midden-Groningen</small>
                   <i aria-hidden="true"></i>
                 </label>
+                <label class="place-card"><input type="radio" name="place" value="winsum" required /><span class="place-type">WIERDEDORP</span><strong>Winsum</strong><small>Het Hogeland</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="bedum" required /><span class="place-type">WIERDEDORP</span><strong>Bedum</strong><small>Scheve toren</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="zuidhorn" required /><span class="place-type">DORP</span><strong>Zuidhorn</strong><small>Westerkwartier</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="leek" required /><span class="place-type">BORG & DORP</span><strong>Leek</strong><small>Nienoord</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="veendam" required /><span class="place-type">PARKSTAD</span><strong>Veendam</strong><small>Veenkoloniën</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="stadskanaal" required /><span class="place-type">KANAALDORP</span><strong>Stadskanaal</strong><small>Veenkoloniën</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="warffum" required /><span class="place-type">WIERDEDORP</span><strong>Warffum</strong><small>Het Hoogeland</small><i aria-hidden="true"></i></label>
+                <label class="place-card"><input type="radio" name="place" value="uithuizen" required /><span class="place-type">BORG & DORP</span><strong>Uithuizen</strong><small>Menkemaborg</small><i aria-hidden="true"></i></label>
+                <label class="place-card special-route"><input type="radio" name="place" value="dialect" required /><span class="place-type">LOKALE TAAL</span><strong>Grunneger toal</strong><small>Luister en raad</small><i aria-hidden="true"></i></label>
+                <label class="place-card special-route"><input type="radio" name="place" value="foto" required /><span class="place-type">FOTO & BEELD</span><strong>Herken Groningen</strong><small>Torens, borgen en bruggen</small><i aria-hidden="true"></i></label>
+                <label class="place-card special-route"><input type="radio" name="place" value="provincie" required /><span class="place-type">WILLEKEURIGE MIX</span><strong>Provincie Mix</strong><small>Elke ronde anders</small><i aria-hidden="true"></i></label>
               </div>
               <p class="field-error" data-place-error aria-live="polite"></p>
             </fieldset>
@@ -149,9 +192,9 @@
           </form>
 
           <div class="game-stats" aria-label="Kwisdetails">
-            <span>10 vragen per plaats</span>
-            <span>7 goed = diploma</span>
-            <span>± 3 minuten</span>
+            <span>21 routes</span>
+            <span>Solo of dorpsduel</span>
+            <span>Diploma als afbeelding of pdf</span>
           </div>
         </div>
 
@@ -174,8 +217,12 @@
         <div class="quiz-wrap">
           <div class="quiz-hud">
             <div class="progress-copy">
-              <span><b data-route-name>NIEKERK</b> · VRAAG <b data-question-number>1</b> VAN 10</span>
+              <span><b data-route-name>NIEKERK</b> · VRAAG <b data-question-number>1</b> VAN <b data-total-questions>10</b></span>
               <span class="live-score"><b data-score>0</b> goed</span>
+            </div>
+            <div class="challenge-strip">
+              <span class="turn-pill" data-turn hidden></span>
+              <span class="timer-pill" data-timer-wrap hidden>Tijd: <b data-timer>90s</b></span>
             </div>
             <div class="progress-track" aria-hidden="true">
               <div class="progress-fill" data-progress></div>
@@ -186,6 +233,8 @@
             <div class="question-main">
               <p class="category" data-category>DORPSGESCHIEDENIS</p>
               <h2 id="question-title" data-question>De vraag komt hier.</h2>
+              <div class="question-visual" data-question-visual hidden></div>
+              <button class="speak-button" type="button" data-speak-question hidden>Luister naar de uitspraak</button>
               <div class="answers" data-answers></div>
             </div>
 
@@ -211,12 +260,13 @@
         </div>
         <div class="result-wrap">
           <div class="score-medal" data-score-medal style="--score-angle: 0deg">
-            <div><strong data-final-score>0</strong><span>/ 10</span></div>
+            <div><strong data-final-score>0</strong><span>/ <b data-final-total>10</b></span></div>
           </div>
           <div class="result-copy">
             <p class="eyebrow">DE UITSLAG VAN <span data-result-route>NIEKERK</span></p>
             <h2 id="result-title"><span data-result-name>Jij</span> bent een<br /><em data-rank>kenniskenner</em></h2>
             <p data-result-message>Een keurige score en een hoofd vol nieuwe lokale feitjes.</p>
+            <p class="duel-result" data-duel-result hidden></p>
             <div class="diploma-callout" data-diploma-callout hidden>
               <span aria-hidden="true">✓</span>
               <p><strong>Geslaagd!</strong> Je persoonlijke diploma staat klaar.</p>
@@ -257,7 +307,7 @@
             voor het succesvol voltooien van de<br />
             <strong><span data-diploma-route>Niekerk</span> Kennis Kwis</strong>
           </p>
-          <div class="diploma-score"><strong data-diploma-score>7</strong><span>van de 10 vragen goed</span></div>
+          <div class="diploma-score"><strong data-diploma-score>7</strong><span>van de <b data-diploma-total>10</b> vragen goed</span></div>
           <div class="diploma-footer">
             <div><span>Datum</span><strong data-diploma-date></strong></div>
             <div class="diploma-seal"><b>GK</b><small>GESLAAGD</small></div>
@@ -268,6 +318,8 @@
       <div class="diploma-actions">
         <button class="secondary-button dark" type="button" data-close-diploma>Sluiten</button>
         <button class="primary-button" type="button" data-print-diploma>Print of bewaar als pdf</button>
+        <button class="secondary-button dark" type="button" data-download-diploma>Download afbeelding</button>
+        <button class="primary-button" type="button" data-share-diploma>Deel diploma</button>
       </div>
     </dialog>
 
@@ -296,6 +348,54 @@
     </dialog>
 
     <div class="app-toast" data-app-toast role="status" aria-live="polite"></div>
+
+    <dialog class="map-dialog" data-map-dialog>
+      <div class="dialog-head">
+        <div><p class="eyebrow">VAN WESTERKWARTIER TOT WADDENZEE</p><h2>Kies je plek op de kaart</h2></div>
+        <button class="close-button" type="button" data-close-map>Sluiten</button>
+      </div>
+      <div class="groningen-map" aria-label="Schematische kaart met beschikbare kennisroutes">
+        <svg viewBox="0 0 640 420" aria-hidden="true"><path d="M80 105l90-55 100 30 95-50 150 45 45 85-55 55 42 95-82 65-120-24-95 48-86-45-84-82 34-77z"/><path class="map-water" d="M535 65l62 16 24 92-58-10z"/><path class="map-river" d="M140 295c95-65 145-10 220-75 62-55 111-47 158-87"/></svg>
+        <button style="--x:18%;--y:70%" data-map-place="niekerk">Niekerk</button>
+        <button style="--x:36%;--y:59%" data-map-place="hoogkerk">Hoogkerk</button>
+        <button style="--x:44%;--y:55%" data-map-place="groningen">Groningen</button>
+        <button style="--x:45%;--y:72%" data-map-place="eeldepaterswolde">Eelde-Paterswolde</button>
+        <button style="--x:77%;--y:34%" data-map-place="holwierde">Holwierde</button>
+        <button style="--x:73%;--y:45%" data-map-place="appingedam">Appingedam</button>
+        <button style="--x:84%;--y:43%" data-map-place="delfzijl">Delfzijl</button>
+        <button style="--x:61%;--y:67%" data-map-place="martenshoek">Martenshoek</button>
+        <button style="--x:65%;--y:65%" data-map-place="hoogezand">Hoogezand</button>
+        <button style="--x:40%;--y:30%" data-map-place="winsum">Winsum</button>
+        <button style="--x:49%;--y:38%" data-map-place="bedum">Bedum</button>
+        <button style="--x:25%;--y:55%" data-map-place="zuidhorn">Zuidhorn</button>
+        <button style="--x:15%;--y:84%" data-map-place="leek">Leek</button>
+        <button style="--x:63%;--y:82%" data-map-place="veendam">Veendam</button>
+        <button style="--x:78%;--y:88%" data-map-place="stadskanaal">Stadskanaal</button>
+        <button style="--x:44%;--y:14%" data-map-place="warffum">Warffum</button>
+        <button style="--x:65%;--y:18%" data-map-place="uithuizen">Uithuizen</button>
+      </div>
+      <p class="map-note">De kaart is schematisch en bedoeld om snel een route te kiezen.</p>
+    </dialog>
+
+    <dialog class="daily-dialog" data-daily-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">ELKE DAG IETS NIEUWS</p><h2>De dagelijkse vraag</h2></div><button class="close-button" type="button" data-close-daily>Sluiten</button></div>
+      <div class="daily-body" data-daily-body></div>
+    </dialog>
+
+    <dialog class="scoreboard-dialog" data-scoreboard-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">LOKAAL OPGESLAGEN</p><h2>Beste scores</h2></div><button class="close-button" type="button" data-close-scoreboard>Sluiten</button></div>
+      <div class="scoreboard-body" data-scoreboard-body></div>
+      <p class="privacy-note">Dit scorebord blijft alleen in deze browser staan. Namen en scores worden niet naar een server gestuurd.</p>
+    </dialog>
+
+    <dialog class="submit-dialog" data-submit-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">KEN JIJ EEN MOOI VERHAAL?</p><h2>Stuur een vraag in</h2></div><button class="close-button" type="button" data-close-submit>Sluiten</button></div>
+      <div class="submit-copy">
+        <p>Mail je vraag, het goede antwoord en liefst een betrouwbare bron. De beheerder controleert de inzending voordat die eventueel in de app komt.</p>
+        <a class="primary-button mail-button" data-submit-mail href="#">Maak een e-mail</a>
+        <small>Contact: john91aa@gmail.com</small>
+      </div>
+    </dialog>
 
     <dialog class="terms-dialog" data-terms-dialog>
       <div class="dialog-head">
@@ -353,6 +453,17 @@
         <article><span>Delfzijl</span><p>Havenstad die ontstond bij de sluizen in de Delf en uitkijkt over de Waddenzee.</p></article>
         <article><span>Martenshoek</span><p>Een voormalig kanaaldorp en scheepsbouwcentrum bij de oude sluis in het Winschoterdiep.</p></article>
         <article><span>Hoogezand</span><p>Veenkoloniaal dorp uit 1618, gevormd door turf, scheepvaart, scheepsbouw en industrie.</p></article>
+        <article><span>Winsum</span><p>Wierdedorp aan het Winsumerdiep, in 2020 door de ANWB verkozen tot allermooiste dorp van Nederland.</p></article>
+        <article><span>Bedum</span><p>Centrumdorp op oude wierden met het Boterdiep en de opvallend scheve Walfridustoren.</p></article>
+        <article><span>Zuidhorn</span><p>Westerkwartierdorp met het beschermde dorpsgezicht De Gast en zijn statige woningen.</p></article>
+        <article><span>Leek</span><p>Dorp van landgoed Nienoord, de historische borg en de nationale rijtuigencollectie.</p></article>
+        <article><span>Veendam</span><p>Veenkoloniale Parkstad met een rijke geschiedenis van kustvaart en landbouwindustrie.</p></article>
+        <article><span>Stadskanaal</span><p>Lang lintdorp langs het kanaal, sterk gegroeid na de komst van Philips in 1955.</p></article>
+        <article><span>Warffum</span><p>Wierdedorp met een wierde van circa twaalf hectare en Openluchtmuseum Het Hoogeland.</p></article>
+        <article><span>Uithuizen</span><p>Dorp van de Menkemaborg en het beroemde Schnitgerorgel in de Jacobikerk.</p></article>
+        <article><span>Grunneger toal</span><p>Een luister- en woordenroute over het Gronings als onderdeel van het Nedersaksisch.</p></article>
+        <article><span>Foto- & beeldquiz</span><p>Herken bekende torens, bruggen, borgen en andere blikvangers aan originele illustraties.</p></article>
+        <article><span>Provincie Mix</span><p>Een willekeurige selectie uit alle plaatsroutes; elke ronde kan anders zijn.</p></article>
         <article><span>Diploma</span><p>Je slaagt met minimaal 7 van de 10 vragen goed.</p></article>
       </div>
 
@@ -421,6 +532,36 @@
           <li><a href="https://groningen.erfgoedcms.nl/lemma/hoogezand" target="_blank" rel="noreferrer">Erfgoed Groningen — Hoogezand</a></li>
           <li><a href="https://www.midden-groningen.nl/sites/default/files/2024-10/Bp%20Hoogezand%2C%20Stadshart%20de%20Componist_va01_TOELICHTING_0.pdf" target="_blank" rel="noreferrer">Gemeente Midden-Groningen — Historische context</a></li>
           <li><a href="https://www.visitgroningen.nl/nl/routes/2677208800/van-faber-naar-de-sluis" target="_blank" rel="noreferrer">Visit Groningen — Historisch lint</a></li>
+        </ul>
+        <p><strong>Winsum</strong></p>
+        <ul>
+          <li><a href="https://www.visitgroningen.nl/nl/blogs/ontdek-het-moois-van-winsum" target="_blank" rel="noreferrer">Visit Groningen — Ontdek Winsum</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/routes/2757587326/podwalk-door-de-historie-van-winsum" target="_blank" rel="noreferrer">Visit Groningen — Historie van Winsum</a></li>
+        </ul>
+        <p><strong>Bedum</strong></p>
+        <ul><li><a href="https://hethogeland.nl/plannen-en-projecten/bedum/toekomstvisie-bedum/bedum-toekomstvisie-2040" target="_blank" rel="noreferrer">Gemeente Het Hogeland — Ontstaansgeschiedenis Bedum</a></li></ul>
+        <p><strong>Zuidhorn en Leek</strong></p>
+        <ul>
+          <li><a href="https://www.visitgroningen.nl/nl/plekken/westerkwartier/de-mooiste-dorpen-van-het-westerkwartier" target="_blank" rel="noreferrer">Visit Groningen — Zuidhorn</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/locaties/1916810101/museum-nienoord" target="_blank" rel="noreferrer">Visit Groningen — Museum Nienoord</a></li>
+        </ul>
+        <p><strong>Veendam en Stadskanaal</strong></p>
+        <ul>
+          <li><a href="https://www.visitgroningen.nl/nl/plekken/veenkoloniaal-museum" target="_blank" rel="noreferrer">Visit Groningen — Veenkoloniaal Museum</a></li>
+          <li><a href="https://www.stadskanaal.nl/ontdek-de-gemeente/historie-wapen-en-vlag" target="_blank" rel="noreferrer">Gemeente Stadskanaal — Historie</a></li>
+          <li><a href="https://www.stadskanaal.nl/ontdek-de-gemeente/recreatie-en-toerisme/bezienswaardigheden" target="_blank" rel="noreferrer">Gemeente Stadskanaal — Bezienswaardigheden</a></li>
+        </ul>
+        <p><strong>Warffum en Uithuizen</strong></p>
+        <ul>
+          <li><a href="https://www.visitgroningen.nl/nl/locaties/662011713/wierdedorp-warffum" target="_blank" rel="noreferrer">Visit Groningen — Wierdedorp Warffum</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/locaties/1212164989/openluchtmuseum-het-hoogeland" target="_blank" rel="noreferrer">Visit Groningen — Openluchtmuseum Het Hoogeland</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/locaties/1324320083/menkemaborg" target="_blank" rel="noreferrer">Visit Groningen — Menkemaborg</a></li>
+          <li><a href="https://www.visitgroningen.nl/nl/plekken/waddenland/ontdek-uithuizen-en-uithuizermeeden" target="_blank" rel="noreferrer">Visit Groningen — Uithuizen</a></li>
+        </ul>
+        <p><strong>Groninger taal</strong></p>
+        <ul>
+          <li><a href="https://www.erfgoedingroningen.nl/leer/woordwaark/" target="_blank" rel="noreferrer">Erfgoed Groningen — WoordWaark</a></li>
+          <li><a href="https://www.rug.nl/research/research-let/expertisecentra/groningertaalencultuur/" target="_blank" rel="noreferrer">Rijksuniversiteit Groningen — Centrum Groninger Taal & Cultuur</a></li>
         </ul>
       </div>
     </dialog>

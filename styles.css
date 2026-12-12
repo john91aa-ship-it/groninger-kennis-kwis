@@ -1216,3 +1216,210 @@ h1 em,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Uitgebreide spelmodi */
+.player-two {
+  margin: 0.8rem 0 1.2rem;
+  border-left: 4px solid var(--orange);
+  padding-left: 1rem;
+}
+
+.player-two input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  background: rgba(255,255,255,0.58);
+  color: var(--ink);
+}
+
+.game-options {
+  margin: 1.2rem 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.34);
+}
+
+.option-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.option-heading h2 { margin: 0.2rem 0 0; font-size: 1.65rem; }
+.quick-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+
+.mini-action,
+.speak-button {
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  background: var(--cream);
+  color: var(--forest);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mode-grid,
+.setting-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+.setting-grid { margin-top: 0.65rem; }
+
+.mode-card,
+.switch-setting,
+.select-setting {
+  display: flex !important;
+  align-items: center;
+  min-height: 4.7rem;
+  margin: 0 !important;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  background: rgba(255,255,255,0.65);
+  cursor: pointer;
+}
+
+.mode-card:has(input:checked) { border-color: var(--forest); background: rgba(20,61,53,0.1); }
+.mode-card input,
+.switch-setting input { width: 1.2rem; height: 1.2rem; accent-color: var(--forest); }
+.mode-card span,
+.switch-setting span { display: grid; gap: 0.15rem; }
+.mode-card small,
+.switch-setting small { color: var(--muted); font-weight: 500; }
+.select-setting { justify-content: space-between; }
+.select-setting span { font-weight: 850; }
+.select-setting select {
+  min-width: 9.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.62rem 2rem 0.62rem 0.8rem;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+}
+
+.place-card.special-route { background: rgba(222,171,67,0.13); }
+.place-card.special-route:has(input:checked) { background: var(--red); border-color: var(--red); }
+
+.challenge-strip { display: flex; gap: 0.5rem; margin-top: 0.55rem; }
+.turn-pill,
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  background: rgba(255,255,255,0.1);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.timer-pill.is-urgent { background: var(--red); color: white; animation: pulse 800ms ease-in-out infinite alternate; }
+@keyframes pulse { to { transform: scale(1.05); } }
+
+.question-visual { margin: 1rem 0; }
+.question-visual-card { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 1rem; background: #dce8df; }
+.question-visual-card svg { display: block; width: 100%; height: auto; max-height: 245px; }
+.speak-button { margin-top: 0.7rem; border-color: var(--forest); }
+.duel-result { border-left: 4px solid var(--yellow); padding-left: 1rem; font-weight: 800; }
+.diploma-score b { font-size: inherit; }
+
+.map-dialog,
+.daily-dialog,
+.scoreboard-dialog,
+.submit-dialog {
+  width: min(880px, calc(100% - 2rem));
+  max-height: 88vh;
+  overflow: auto;
+  border: 0;
+  border-radius: 1.3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 2rem 6rem rgba(0,0,0,0.28);
+}
+
+.map-dialog::backdrop,
+.daily-dialog::backdrop,
+.scoreboard-dialog::backdrop,
+.submit-dialog::backdrop { background: rgba(5,30,26,0.76); backdrop-filter: blur(5px); }
+
+.groningen-map {
+  position: relative;
+  width: min(100%, 720px);
+  aspect-ratio: 640 / 420;
+  margin: 1.5rem auto 0;
+}
+
+.groningen-map svg { width: 100%; height: 100%; }
+.groningen-map svg > path:first-child { fill: #b7cf8d; stroke: var(--forest); stroke-width: 5; }
+.groningen-map .map-water { fill: #8bcacb; stroke: none; }
+.groningen-map .map-river { fill: none; stroke: #5da9af; stroke-width: 8; stroke-linecap: round; }
+.groningen-map button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 999px;
+  padding: 0.28rem 0.5rem;
+  background: var(--forest);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 850;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+.groningen-map button:hover,
+.groningen-map button:focus-visible { z-index: 3; background: var(--red); transform: translate(-50%, -50%) scale(1.08); }
+.map-note,
+.privacy-note { color: var(--muted); font-size: 0.83rem; text-align: center; }
+
+.daily-body { margin-top: 1.5rem; }
+.daily-body h3 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 400; }
+.daily-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+.daily-options button {
+  min-height: 3.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.75rem;
+  background: white;
+  color: var(--ink);
+  font-weight: 750;
+  cursor: pointer;
+}
+.daily-options button.is-correct { background: #d7edc9; border-color: #487940; }
+.daily-options button.is-wrong { background: #f3d1c9; border-color: var(--red); }
+.daily-status { min-height: 3rem; line-height: 1.5; }
+
+.scoreboard-body { margin: 1.5rem 0; overflow-x: auto; }
+.scoreboard-body table { width: 100%; border-collapse: collapse; }
+.scoreboard-body th,
+.scoreboard-body td { border-bottom: 1px solid var(--line); padding: 0.7rem; text-align: left; }
+.scoreboard-body th { color: var(--red); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.empty-state { border: 1px dashed var(--line); border-radius: 1rem; padding: 2rem; color: var(--muted); text-align: center; }
+.submit-copy { display: grid; gap: 1rem; margin-top: 1.5rem; line-height: 1.6; }
+.mail-button { display: inline-flex; align-items: center; justify-content: center; width: fit-content; text-decoration: none; }
+.submit-copy small { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .option-heading { display: block; }
+  .quick-actions { justify-content: flex-start; margin-top: 0.8rem; }
+  .setting-grid { grid-template-columns: 1fr; }
+  .groningen-map button { font-size: 0; width: 1.25rem; height: 1.25rem; padding: 0; }
+  .groningen-map button::after { content: ""; }
+}
+
+@media (max-width: 540px) {
+  .mode-grid,
+  .daily-options { grid-template-columns: 1fr; }
+  .challenge-strip { flex-wrap: wrap; }
+  .map-dialog,
+  .daily-dialog,
+  .scoreboard-dialog,
+  .submit-dialog { padding: 1rem; }
+}
