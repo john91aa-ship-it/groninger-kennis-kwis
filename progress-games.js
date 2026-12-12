@@ -26,6 +26,7 @@
     { id: "provincie", icon: "10", title: "Provinciekenner", copy: "Bezoek tien verschillende plaatsen.", test: (p) => geoRoutes.filter((key) => p.completedRoutes.includes(key)).length >= 10 },
     { id: "zonderhint", icon: "!", title: "Zonder zijwieltjes", copy: "Slaag zonder een hint te gebruiken.", test: (p) => p.noHintPasses >= 1 },
     { id: "kwartet", icon: "4", title: "Kwartetkampioen", copy: "Win het Groninger kwartet van de computer.", test: (p) => p.quartetWins >= 1 },
+    { id: "memory", icon: "2", title: "Memorymeester", copy: "Vind alle paren in het Groninger memoryspel.", test: (p) => p.memoryWins >= 1 },
   ];
 
   function emptyProfile() {
@@ -42,6 +43,8 @@
       badges: [],
       quartetGames: 0,
       quartetWins: 0,
+      memoryGames: 0,
+      memoryWins: 0,
     };
   }
 
@@ -94,6 +97,14 @@
     if (detail.scores.some((score) => score === detail.total)) profile.perfectRounds += 1;
     if (detail.mode === "duel") profile.duelRounds += 1;
     if (detail.passed && detail.hintsUsed === 0) profile.noHintPasses += 1;
+    awardBadges(profile);
+    saveProfile(profile);
+  });
+
+  window.addEventListener("groninger:memory-win", () => {
+    const profile = loadProfile();
+    profile.memoryGames += 1;
+    profile.memoryWins += 1;
     awardBadges(profile);
     saveProfile(profile);
   });
@@ -163,6 +174,7 @@
       [`${visited}/${geoRoutes.length}`, "Plaatsen bezocht"],
       [String(profile.badges.length), "Badges verdiend"],
       [String(profile.quartetWins), "Kwartetten gewonnen"],
+      [String(profile.memoryWins), "Memoryspellen voltooid"],
     ];
     const cardWrap = document.querySelector("[data-stat-cards]");
     cardWrap.replaceChildren(...cards.map(([value, label]) => {

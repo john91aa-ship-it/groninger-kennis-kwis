@@ -10,6 +10,7 @@ Een openbare, installeerbare quiz-app over Groningen en omliggende plaatsen. De 
 - Dagelijkse vraag, kaartkeuze, drie niveaus, tijdchallenge en kindermodus
 - Badges, provincierondreis, themafilters, 50/50-hints en persoonlijke statistieken
 - Speelbaar Groninger kwartet tegen de computer
+- Fullscreen 2D Groninger memory met drie niveaus, tijd, zetten en lokaal record
 - Solo spelen of een dorpsduel met twee spelers
 - Lokaal scorebord en persoonlijk diploma als afbeelding of pdf
 - Installeren als webapp op telefoon, tablet of computer

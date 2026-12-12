@@ -10,17 +10,18 @@
     <meta name="apple-mobile-web-app-title" content="Groninger Kwis" />
     <meta
       name="description"
-      content="Speel 21 Groninger kennisroutes met badges, provincierondreis, hints, statistieken, dorpsduels en een speelbaar Groninger kwartet."
+      content="Speel 21 Groninger kennisroutes, een fullscreen memoryspel en Groninger kwartet met badges, hints, statistieken en dorpsduels."
     />
     <title>De Groninger Kennis Kwis</title>
     <link rel="manifest" href="manifest.webmanifest?v=8" />
     <link rel="icon" href="icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="icon-180.png" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <script defer src="extra-routes.js?v=8"></script>
     <script defer src="app.js?v=8"></script>
     <script defer src="features.js?v=11"></script>
-    <script defer src="progress-games.js?v=11"></script>
+    <script defer src="progress-games.js?v=12"></script>
+    <script defer src="memory-game.js?v=12"></script>
   </head>
   <body>
     <a class="skip-link" href="#game">Naar de kwis</a>
@@ -90,6 +91,7 @@
                   <button type="button" class="mini-action adventure-action" data-open-badges>Mijn badges</button>
                   <button type="button" class="mini-action adventure-action" data-open-journey>Provincierondreis</button>
                   <button type="button" class="mini-action adventure-action" data-open-quartet>Groninger kwartet</button>
+                  <button type="button" class="mini-action memory-action" data-open-memory>Groninger memory</button>
                   <button type="button" class="mini-action adventure-action" data-open-stats>Mijn statistieken</button>
                 </div>
               </div>
@@ -436,6 +438,66 @@
       </section>
       <div class="quartet-actions"><button class="primary-button" type="button" data-quartet-new>Nieuw spel</button></div>
       <details class="quartet-rules"><summary>Hoe werkt het?</summary><p>Klik op een kwartet waarvan je minstens één kaart hebt. Heeft de computer kaarten uit die set, dan krijg je ze. Anders pak je van de stapel. Wie de meeste complete kwartetten verzamelt, wint.</p></details>
+    </dialog>
+
+    <dialog class="memory-dialog" data-memory-dialog aria-labelledby="memory-title">
+      <div class="memory-game-shell">
+        <header class="memory-header">
+          <div class="memory-brand">
+            <span class="memory-logo" aria-hidden="true">GK</span>
+            <div>
+              <p>GRONINGER SPEL</p>
+              <h2 id="memory-title">Memory</h2>
+            </div>
+          </div>
+          <div class="memory-controls">
+            <label class="memory-level" for="memory-level">
+              <span>Niveau</span>
+              <select id="memory-level" data-memory-level>
+                <option value="easy">Makkelijk · 6 paren</option>
+                <option value="normal" selected>Normaal · 8 paren</option>
+                <option value="expert">Expert · 12 paren</option>
+              </select>
+            </label>
+            <label class="memory-sound"><input type="checkbox" data-memory-sound checked /><span>Geluid</span></label>
+            <button type="button" class="memory-new" data-memory-new>Nieuw spel</button>
+            <button type="button" class="memory-close" data-close-memory aria-label="Memory sluiten">Sluiten</button>
+          </div>
+        </header>
+
+        <section class="memory-hud" aria-label="Spelstand">
+          <div><span>Speler</span><strong data-memory-player>–</strong></div>
+          <div><span>Zetten</span><strong data-memory-moves>0</strong></div>
+          <div><span>Gevonden</span><strong><b data-memory-matches>0</b>/<b data-memory-total>8</b></strong></div>
+          <div><span>Tijd</span><strong data-memory-time>00:00</strong></div>
+          <div><span>Beste score</span><strong data-memory-best>–</strong></div>
+        </section>
+
+        <main class="memory-play-area">
+          <p class="memory-status" data-memory-status aria-live="polite">Draai twee kaarten om en zoek de paren.</p>
+          <div class="memory-board" data-memory-board aria-label="Memorybord"></div>
+
+          <section class="memory-result" data-memory-result hidden aria-labelledby="memory-result-title">
+            <div class="memory-result-medal" aria-hidden="true">★</div>
+            <p>ALLE PAREN GEVONDEN</p>
+            <h3 id="memory-result-title" data-memory-result-title>Geweldig gespeeld!</h3>
+            <div class="memory-result-score">
+              <span><b data-memory-result-moves>0</b> zetten</span>
+              <span><b data-memory-result-time>00:00</b> speeltijd</span>
+            </div>
+            <p class="memory-record" data-memory-record></p>
+            <div class="memory-result-actions">
+              <button type="button" class="memory-new" data-memory-again>Nog een keer</button>
+              <button type="button" class="memory-secondary" data-memory-finish>Terug naar de kwis</button>
+            </div>
+          </section>
+        </main>
+
+        <footer class="memory-footer">
+          <span>Tip: onthoud niet alleen het plaatje, maar ook de plek.</span>
+          <span>12 Groningse iconen · lokaal opgeslagen record</span>
+        </footer>
+      </div>
     </dialog>
 
     <dialog class="terms-dialog" data-terms-dialog>
