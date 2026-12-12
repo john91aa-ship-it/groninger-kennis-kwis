@@ -10,16 +10,17 @@
     <meta name="apple-mobile-web-app-title" content="Groninger Kwis" />
     <meta
       name="description"
-      content="Speel 21 Groninger kennisroutes met plaatsvragen, dialect, beeldquiz, duels, tijdchallenge, dagvraag en een persoonlijk diploma."
+      content="Speel 21 Groninger kennisroutes met badges, provincierondreis, hints, statistieken, dorpsduels en een speelbaar Groninger kwartet."
     />
     <title>De Groninger Kennis Kwis</title>
     <link rel="manifest" href="manifest.webmanifest?v=8" />
     <link rel="icon" href="icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="icon-180.png" />
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
     <script defer src="extra-routes.js?v=8"></script>
     <script defer src="app.js?v=8"></script>
-    <script defer src="features.js?v=8"></script>
+    <script defer src="features.js?v=11"></script>
+    <script defer src="progress-games.js?v=11"></script>
   </head>
   <body>
     <a class="skip-link" href="#game">Naar de kwis</a>
@@ -86,6 +87,10 @@
                   <button type="button" class="mini-action" data-open-scoreboard>Scorebord</button>
                   <button type="button" class="mini-action" data-open-map>Kies op kaart</button>
                   <button type="button" class="mini-action" data-open-submit>Vraag insturen</button>
+                  <button type="button" class="mini-action adventure-action" data-open-badges>Mijn badges</button>
+                  <button type="button" class="mini-action adventure-action" data-open-journey>Provincierondreis</button>
+                  <button type="button" class="mini-action adventure-action" data-open-quartet>Groninger kwartet</button>
+                  <button type="button" class="mini-action adventure-action" data-open-stats>Mijn statistieken</button>
                 </div>
               </div>
               <div class="mode-grid">
@@ -94,6 +99,7 @@
               </div>
               <div class="setting-grid">
                 <label class="select-setting" for="difficulty"><span>Niveau</span><select id="difficulty"><option value="beginner">Makkelijk</option><option value="normal" selected>Normaal</option><option value="expert">Echte kenner</option></select></label>
+                <label class="select-setting" for="category-filter"><span>Thema</span><select id="category-filter"><option value="all" selected>Alles door elkaar</option><option value="geschiedenis">Geschiedenis</option><option value="erfgoed">Erfgoed & gebouwen</option><option value="landschap">Kaart & landschap</option><option value="cultuur">Taal & cultuur</option></select></label>
                 <label class="switch-setting"><input id="timed-mode" type="checkbox" /><span><b>Tijdchallenge</b><small>90 seconden solo</small></span></label>
                 <label class="switch-setting"><input id="child-mode" type="checkbox" /><span><b>Kindermodus</b><small>Drie keuzes en 6/10 geslaagd</small></span></label>
                 <label class="switch-setting"><input id="sound-mode" type="checkbox" checked /><span><b>Geluid</b><small>Feestelijk goed-of-foutsignaal</small></span></label>
@@ -235,6 +241,7 @@
               <h2 id="question-title" data-question>De vraag komt hier.</h2>
               <div class="question-visual" data-question-visual hidden></div>
               <button class="speak-button" type="button" data-speak-question hidden>Luister naar de uitspraak</button>
+              <button class="hint-button" type="button" data-use-hint>Gebruik een 50/50-hint <span>(<b data-hints-left>2</b> over)</span></button>
               <div class="answers" data-answers></div>
             </div>
 
@@ -395,6 +402,40 @@
         <a class="primary-button mail-button" data-submit-mail href="#">Maak een e-mail</a>
         <small>Contact: john91aa@gmail.com</small>
       </div>
+    </dialog>
+
+    <dialog class="badges-dialog progress-dialog" data-badges-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">JOUW LOKALE TROFEEËN</p><h2>Badges</h2></div><button class="close-button" type="button" data-close-badges>Sluiten</button></div>
+      <p class="progress-intro">Speel routes, haal hoge scores en ontdek verschillende delen van Groningen om badges vrij te spelen.</p>
+      <div class="badges-grid" data-badges-grid></div>
+    </dialog>
+
+    <dialog class="journey-dialog progress-dialog" data-journey-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">SPEEL DE PROVINCIE VRIJ</p><h2>Provincierondreis</h2></div><button class="close-button" type="button" data-close-journey>Sluiten</button></div>
+      <div class="journey-summary"><strong data-journey-count>0 van 17 plaatsen bezocht</strong><div class="journey-progress"><i data-journey-progress></i></div></div>
+      <div class="journey-route" data-journey-route></div>
+      <p class="privacy-note">Kies een halte om die kennisroute direct op het beginscherm klaar te zetten.</p>
+    </dialog>
+
+    <dialog class="stats-dialog progress-dialog" data-stats-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">ZO GROEIT JOUW KENNIS</p><h2>Mijn statistieken</h2></div><button class="close-button" type="button" data-close-stats>Sluiten</button></div>
+      <div class="stat-cards" data-stat-cards></div>
+      <h3>Score per thema</h3>
+      <div class="theme-stats" data-theme-stats></div>
+      <p class="privacy-note">Alle voortgang blijft uitsluitend in deze browser.</p>
+    </dialog>
+
+    <dialog class="quartet-dialog" data-quartet-dialog>
+      <div class="dialog-head"><div><p class="eyebrow">VIER KAARTEN MAKEN EEN SET</p><h2>Groninger kwartet</h2></div><button class="close-button" type="button" data-close-quartet>Sluiten</button></div>
+      <div class="quartet-score"><span>Jij <b data-quartet-player-score>0</b></span><span>Computer <b data-quartet-computer-score>0</b></span><span>Stapel <b data-quartet-stock>0</b></span></div>
+      <p class="quartet-status" data-quartet-status>Kies ‘Nieuw spel’ om te beginnen.</p>
+      <div class="quartet-collected" data-quartet-collected></div>
+      <section class="quartet-hand">
+        <div><p class="place-type">JOUW HAND</p><h3>Vraag om een kwartet</h3></div>
+        <div class="quartet-cards" data-quartet-hand></div>
+      </section>
+      <div class="quartet-actions"><button class="primary-button" type="button" data-quartet-new>Nieuw spel</button></div>
+      <details class="quartet-rules"><summary>Hoe werkt het?</summary><p>Klik op een kwartet waarvan je minstens één kaart hebt. Heeft de computer kaarten uit die set, dan krijg je ze. Anders pak je van de stapel. Wie de meeste complete kwartetten verzamelt, wint.</p></details>
     </dialog>
 
     <dialog class="terms-dialog" data-terms-dialog>

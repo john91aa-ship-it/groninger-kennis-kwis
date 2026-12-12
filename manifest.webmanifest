@@ -2,7 +2,7 @@
   "id": "./",
   "name": "De Groninger Kennis Kwis",
   "short_name": "Groninger Kwis",
-  "description": "Speel 21 Groninger kennisroutes met plaatsvragen, dialect, beeldquiz, duels, tijdchallenge en een persoonlijk diploma.",
+  "description": "Speel 21 Groninger kennisroutes met badges, rondreis, hints, statistieken, dorpsduels en een Groninger kwartet.",
   "lang": "nl-NL",
   "start_url": "./",
   "scope": "./",

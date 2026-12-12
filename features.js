@@ -37,6 +37,8 @@
   const timerText = document.querySelector("[data-timer]");
   const turnText = document.querySelector("[data-turn]");
   const speakButton = document.querySelector("[data-speak-question]");
+  const hintButton = document.querySelector("[data-use-hint]");
+  const hintsLeftText = document.querySelector("[data-hints-left]");
   const installButton = document.querySelector("[data-install-app]");
 
   let selectedPlace = "niekerk";
@@ -46,7 +48,9 @@
   let playerScores = [0, 0];
   let current = 0;
   let locked = false;
-  let settings = { mode: "solo", difficulty: "normal", child: false, timed: false, sound: true };
+  let settings = { mode: "solo", difficulty: "normal", category: "all", child: false, timed: false, sound: true };
+  let hintsRemaining = 2;
+  let hintsUsed = 0;
   let timerRemaining = 0;
   let timerHandle = null;
   let deferredInstallPrompt = null;
@@ -95,14 +99,34 @@
     return copy;
   }
 
+  function questionTheme(item) {
+    const text = `${item.category} ${item.question} ${item.fact}`.toLocaleLowerCase("nl-NL");
+    if (/taal|woord|dialect|grunnegs|groet|beteken|muziek|festival|eten|koek|kunst|theater|volkslied/.test(text)) return "cultuur";
+    if (/kerk|toren|borg|museum|gebouw|molen|brug|orgel|architect|monument|vesting/.test(text)) return "erfgoed";
+    if (/gemeente|provincie|water|diep|kanaal|wierd|landschap|dijk|park|zandrug|veen|route|haven/.test(text)) return "landschap";
+    return "geschiedenis";
+  }
+
+  function allQuestions() {
+    return Object.entries(quizzes)
+      .filter(([key, route]) => !MIX_EXCLUSIONS.has(key) && route.questions.length)
+      .flatMap(([key, route]) => route.questions.map((question) => ({ ...question, routeLabel: route.label, routeKey: key })));
+  }
+
   function questionPool(place) {
-    if (place === "provincie") {
-      return shuffled(Object.entries(quizzes)
-        .filter(([key, route]) => !MIX_EXCLUSIONS.has(key) && route.questions.length)
-        .flatMap(([key, route]) => route.questions.map((question) => ({ ...question, routeLabel: route.label, routeKey: key }))))
-        .slice(0, 10);
-    }
-    return shuffled(quizzes[place].questions).slice(0, 10);
+    const provincePool = allQuestions();
+    const localPool = place === "provincie"
+      ? provincePool
+      : quizzes[place].questions.map((question) => ({ ...question, routeLabel: quizzes[place].label, routeKey: place }));
+    if (settings.category === "all") return shuffled(localPool).slice(0, 10);
+    const preferred = shuffled(localPool.filter((item) => questionTheme(item) === settings.category));
+    const additions = shuffled(provincePool.filter((item) => questionTheme(item) === settings.category));
+    const seen = new Set();
+    return [...preferred, ...additions].filter((item) => {
+      if (seen.has(item.question)) return false;
+      seen.add(item.question);
+      return true;
+    }).slice(0, 10);
   }
 
   function prepareQuestions() {
@@ -188,6 +212,9 @@
     turnText.textContent = settings.mode === "duel" ? `${players[playerIndex]} is aan de beurt` : "";
     speakButton.hidden = !item.speak;
     speakButton.dataset.speak = item.speak || "";
+    hintButton.hidden = hintsRemaining <= 0;
+    hintButton.disabled = false;
+    hintsLeftText.textContent = String(hintsRemaining);
     setVisual(item);
     answers.replaceChildren();
     factPanel.classList.remove("is-correct", "is-wrong");
@@ -217,6 +244,7 @@
     const playerIndex = currentPlayerIndex();
     const correct = selectedAnswer === item.answer;
     if (correct) playerScores[playerIndex] += 1;
+    window.dispatchEvent(new CustomEvent("groninger:answer", { detail: { correct, theme: questionTheme(item) } }));
     playTone(correct ? "good" : "wrong");
     document.querySelector("[data-score]").textContent = settings.mode === "duel"
       ? `${playerScores[0]}–${playerScores[1]}`
@@ -343,6 +371,18 @@
     const best = routeScores.length ? routeScores[0] : { score: resultScore, total };
     document.querySelector("[data-high-score]").textContent = `Beste lokale score voor ${activeQuiz.label}: ${best.score}/${best.total}.`;
     if (passed) fillDiploma();
+    window.dispatchEvent(new CustomEvent("groninger:quiz-complete", {
+      detail: {
+        routeKey: selectedPlace,
+        routeLabel: activeQuiz.label,
+        scores: settings.mode === "duel" ? [...playerScores] : [playerScores[0]],
+        total,
+        mode: settings.mode,
+        category: settings.category,
+        hintsUsed,
+        passed,
+      },
+    }));
     showScreen("result");
   }
 
@@ -350,6 +390,7 @@
     settings = {
       mode: startForm.querySelector('input[name="game-mode"]:checked')?.value || "solo",
       difficulty: document.querySelector("#difficulty").value,
+      category: document.querySelector("#category-filter").value,
       child: document.querySelector("#child-mode").checked,
       timed: document.querySelector("#timed-mode").checked,
       sound: document.querySelector("#sound-mode").checked,
@@ -390,6 +431,8 @@
   function startQuiz() {
     current = 0;
     playerScores = [0, 0];
+    hintsRemaining = settings.difficulty === "expert" ? 1 : 2;
+    hintsUsed = 0;
     activeQuiz = quizzes[selectedPlace];
     prepareQuestions();
     document.body.dataset.route = selectedPlace;
@@ -570,6 +613,21 @@
     utterance.lang = "nl-NL";
     utterance.rate = 0.82;
     window.speechSynthesis.speak(utterance);
+  });
+
+  hintButton.addEventListener("click", () => {
+    if (locked || hintsRemaining <= 0) return;
+    const item = quizQuestions[current];
+    const wrongButtons = shuffled([...answers.querySelectorAll("button")].filter((button) => button.dataset.answer !== item.answer && !button.hidden));
+    wrongButtons.slice(0, 2).forEach((button) => {
+      button.hidden = true;
+      button.disabled = true;
+    });
+    hintsRemaining -= 1;
+    hintsUsed += 1;
+    hintsLeftText.textContent = String(hintsRemaining);
+    hintButton.hidden = hintsRemaining <= 0;
+    showToast("Twee foute antwoorden zijn weggestreept.");
   });
 
   document.querySelectorAll("[data-map-place]").forEach((pin) => pin.addEventListener("click", () => {

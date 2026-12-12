@@ -8,6 +8,8 @@ Een openbare, installeerbare quiz-app over Groningen en omliggende plaatsen. De 
 - Plaatsroutes voor Niekerk, Hoogkerk, Groningen, Eelde-Paterswolde, Holwierde, Appingedam, Delfzijl, Martenshoek, Hoogezand, Winsum, Bedum, Zuidhorn, Leek, Veendam, Stadskanaal, Warffum en Uithuizen
 - Grunneger taalquiz, foto- en beeldquiz, bekende-dorpenroute en willekeurige provinciequiz
 - Dagelijkse vraag, kaartkeuze, drie niveaus, tijdchallenge en kindermodus
+- Badges, provincierondreis, themafilters, 50/50-hints en persoonlijke statistieken
+- Speelbaar Groninger kwartet tegen de computer
 - Solo spelen of een dorpsduel met twee spelers
 - Lokaal scorebord en persoonlijk diploma als afbeelding of pdf
 - Installeren als webapp op telefoon, tablet of computer
@@ -18,6 +20,6 @@ https://john91aa-ship-it.github.io/groninger-kennis-kwis/
 
 ## Privacy
 
-Namen en scores worden alleen lokaal in de browser gebruikt. Er is geen externe database.
+Namen, scores, badges en voortgang worden alleen lokaal in de browser gebruikt. Er is geen externe database.
 
 © 2026 De Groninger Kennis Kwis — contact: john91aa@gmail.com
