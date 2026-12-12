@@ -16,12 +16,12 @@
     <link rel="manifest" href="manifest.webmanifest?v=8" />
     <link rel="icon" href="icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="icon-180.png" />
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
     <script defer src="extra-routes.js?v=8"></script>
     <script defer src="app.js?v=8"></script>
     <script defer src="features.js?v=11"></script>
     <script defer src="progress-games.js?v=12"></script>
-    <script defer src="memory-game.js?v=12"></script>
+    <script defer src="memory-game.js?v=13"></script>
   </head>
   <body>
     <a class="skip-link" href="#game">Naar de kwis</a>
@@ -78,23 +78,34 @@
             </div>
 
             <section class="game-options" aria-labelledby="game-options-title">
-              <div class="option-heading">
+              <div class="option-heading option-heading-simple">
                 <div>
                   <span class="place-type">HOE WIL JE SPELEN?</span>
                   <h2 id="game-options-title">Maak jouw ronde</h2>
                 </div>
-                <div class="quick-actions">
-                  <button type="button" class="mini-action" data-open-daily>Vraag van vandaag</button>
-                  <button type="button" class="mini-action" data-open-scoreboard>Scorebord</button>
-                  <button type="button" class="mini-action" data-open-map>Kies op kaart</button>
-                  <button type="button" class="mini-action" data-open-submit>Vraag insturen</button>
-                  <button type="button" class="mini-action adventure-action" data-open-badges>Mijn badges</button>
-                  <button type="button" class="mini-action adventure-action" data-open-journey>Provincierondreis</button>
-                  <button type="button" class="mini-action adventure-action" data-open-quartet>Groninger kwartet</button>
-                  <button type="button" class="mini-action memory-action" data-open-memory>Groninger memory</button>
-                  <button type="button" class="mini-action adventure-action" data-open-stats>Mijn statistieken</button>
-                </div>
+                <p>Kies eerst een spel of stel hieronder je kennisronde samen.</p>
               </div>
+              <div class="action-groups" aria-label="Snelle keuzes">
+                <section class="action-group play-group">
+                  <h3>Speel meteen</h3>
+                  <button type="button" class="action-tile memory-action" data-open-memory><span aria-hidden="true">▦</span><b>Groninger memory</b><small>Zoek de Groningse paren</small></button>
+                  <button type="button" class="action-tile" data-open-quartet><span aria-hidden="true">4</span><b>Groninger kwartet</b><small>Speel tegen de computer</small></button>
+                  <button type="button" class="action-tile" data-open-daily><span aria-hidden="true">?</span><b>Vraag van vandaag</b><small>Iedere dag een nieuwe vraag</small></button>
+                </section>
+                <section class="action-group progress-group">
+                  <h3>Jouw voortgang</h3>
+                  <button type="button" class="action-tile" data-open-badges><span aria-hidden="true">★</span><b>Mijn badges</b><small>Bekijk je trofeeën</small></button>
+                  <button type="button" class="action-tile" data-open-journey><span aria-hidden="true">●</span><b>Provincierondreis</b><small>Speel Groningen vrij</small></button>
+                  <button type="button" class="action-tile" data-open-stats><span aria-hidden="true">▥</span><b>Mijn statistieken</b><small>Bekijk je resultaten</small></button>
+                </section>
+                <section class="action-group extra-group">
+                  <h3>Extra</h3>
+                  <button type="button" class="action-tile" data-open-map><span aria-hidden="true">⌖</span><b>Kies op kaart</b><small>Vind een plaats op de kaart</small></button>
+                  <button type="button" class="action-tile" data-open-scoreboard><span aria-hidden="true">#</span><b>Scorebord</b><small>Je beste lokale scores</small></button>
+                  <button type="button" class="action-tile" data-open-submit><span aria-hidden="true">+</span><b>Vraag insturen</b><small>Deel jouw lokale weetje</small></button>
+                </section>
+              </div>
+              <div class="quiz-builder-heading"><span class="place-type">KENNISKWIS INSTELLEN</span><p>Solo of samen, precies zoals jij wilt.</p></div>
               <div class="mode-grid">
                 <label class="mode-card"><input type="radio" name="game-mode" value="solo" checked /><span><b>Solo</b><small>Speel voor je eigen diploma</small></span></label>
                 <label class="mode-card"><input type="radio" name="game-mode" value="duel" /><span><b>Dorpsduel</b><small>Twee spelers, om de beurt</small></span></label>
@@ -451,14 +462,12 @@
             </div>
           </div>
           <div class="memory-controls">
-            <label class="memory-level" for="memory-level">
-              <span>Niveau</span>
-              <select id="memory-level" data-memory-level>
-                <option value="easy">Makkelijk · 6 paren</option>
-                <option value="normal" selected>Normaal · 8 paren</option>
-                <option value="expert">Expert · 12 paren</option>
-              </select>
-            </label>
+            <fieldset class="memory-levels">
+              <legend>Niveau</legend>
+              <label><input type="radio" name="memory-level" value="easy" data-memory-level-option /><span>Makkelijk<small>6 paren</small></span></label>
+              <label><input type="radio" name="memory-level" value="normal" data-memory-level-option checked /><span>Normaal<small>8 paren</small></span></label>
+              <label><input type="radio" name="memory-level" value="expert" data-memory-level-option /><span>Expert<small>12 paren</small></span></label>
+            </fieldset>
             <label class="memory-sound"><input type="checkbox" data-memory-sound checked /><span>Geluid</span></label>
             <button type="button" class="memory-new" data-memory-new>Nieuw spel</button>
             <button type="button" class="memory-close" data-close-memory aria-label="Memory sluiten">Sluiten</button>
@@ -472,6 +481,7 @@
           <div><span>Tijd</span><strong data-memory-time>00:00</strong></div>
           <div><span>Beste score</span><strong data-memory-best>–</strong></div>
         </section>
+        <div class="memory-progress" role="progressbar" aria-label="Gevonden paren" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-memory-progress-wrap><i data-memory-progress></i></div>
 
         <main class="memory-play-area">
           <p class="memory-status" data-memory-status aria-live="polite">Draai twee kaarten om en zoek de paren.</p>

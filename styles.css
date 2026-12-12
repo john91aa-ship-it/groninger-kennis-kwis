@@ -1251,7 +1251,39 @@ h1 em,
 }
 
 .option-heading h2 { margin: 0.2rem 0 0; font-size: 1.65rem; }
-.quick-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.option-heading-simple { align-items: end; }
+.option-heading-simple > p { max-width: 24rem; margin: 0; color: var(--muted); line-height: 1.45; text-align: right; }
+.action-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.action-group { display: grid; align-content: start; gap: 0.5rem; border: 1px solid var(--line); border-radius: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.52); }
+.action-group h3 { margin: 0 0 0.15rem; color: var(--muted); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+.action-tile {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  min-height: 4.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  padding: 0.55rem 0.65rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+.action-tile > span { display: grid; place-items: center; grid-row: 1 / 3; width: 2.4rem; height: 2.4rem; align-self: center; border-radius: 0.7rem; background: rgba(20,61,53,0.1); color: var(--forest); font-family: var(--serif); font-size: 1.05rem; font-weight: 900; }
+.action-tile b { align-self: end; font-size: 0.88rem; }
+.action-tile small { color: var(--muted); font-size: 0.68rem; line-height: 1.25; }
+.action-tile:hover,
+.action-tile:focus-visible { border-color: var(--orange); box-shadow: 0 5px 16px rgba(20,61,53,0.09); transform: translateY(-1px); }
+.play-group { border-color: rgba(190,75,55,0.3); background: rgba(190,75,55,0.06); }
+.progress-group { border-color: rgba(235,166,63,0.42); background: rgba(235,166,63,0.07); }
+.action-tile.memory-action { background: var(--forest); color: white; }
+.action-tile.memory-action > span { background: var(--yellow); color: var(--forest); }
+.action-tile.memory-action small { color: rgba(255,255,255,0.72); }
+.quiz-builder-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 0.9rem 0 0.65rem; }
+.quiz-builder-heading p { margin: 0; color: var(--muted); font-size: 0.78rem; }
 
 .mini-action,
 .speak-button {
@@ -1533,7 +1565,14 @@ h1 em,
 
 @media (max-width: 760px) {
   .option-heading { display: block; }
-  .quick-actions { justify-content: flex-start; margin-top: 0.8rem; }
+  .option-heading-simple > p { margin-top: 0.45rem; text-align: left; }
+  .action-groups { grid-template-columns: 1fr; }
+  .action-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .action-group h3 { grid-column: 1 / -1; }
+  .action-tile { grid-template-columns: 2rem minmax(0, 1fr); min-height: 4.6rem; padding: 0.45rem; }
+  .action-tile > span { width: 2rem; height: 2rem; }
+  .action-tile b { font-size: 0.76rem; }
+  .action-tile small { font-size: 0.62rem; }
   .setting-grid { grid-template-columns: 1fr; }
   .groningen-map button { font-size: 0; width: 1.25rem; height: 1.25rem; padding: 0; }
   .groningen-map button::after { content: ""; }
@@ -1552,6 +1591,10 @@ h1 em,
   .badges-grid,
   .quartet-cards,
   .journey-route { grid-template-columns: 1fr; }
+  .action-group { grid-template-columns: 1fr; }
+  .action-tile { min-height: 3.8rem; }
+  .quiz-builder-heading { display: block; }
+  .quiz-builder-heading p { margin-top: 0.25rem; }
 }
 
 /* Fullscreen 2D Groninger memory */
@@ -1578,7 +1621,7 @@ h1 em,
 
 .memory-game-shell {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 0.4rem minmax(0, 1fr) auto;
   width: 100%;
   height: 100dvh;
   overflow: hidden;
@@ -1618,18 +1661,15 @@ h1 em,
   font-weight: 900;
 }
 
-.memory-level { display: grid; gap: 0.15rem; }
-.memory-level span { color: rgba(255,255,255,0.7); font-size: 0.68rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
-.memory-level select {
-  min-height: 2.65rem;
-  border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 0.7rem;
-  padding: 0.5rem 2.25rem 0.5rem 0.7rem;
-  background-color: #17473d;
-  color: white;
-  font: inherit;
-  font-weight: 800;
-}
+.memory-levels { display: flex; align-items: stretch; gap: 0.25rem; min-width: 27rem; margin: 0; border: 0; padding: 1.05rem 0 0; }
+.memory-levels legend { position: absolute; margin-top: -1.05rem; color: rgba(255,255,255,0.7); font-size: 0.68rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
+.memory-levels label { position: relative; flex: 1; cursor: pointer; }
+.memory-levels input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.memory-levels label > span { display: grid; min-height: 2.8rem; place-content: center; border: 1px solid rgba(255,255,255,0.18); border-radius: 0.65rem; padding: 0.35rem 0.65rem; background: #17473d; color: white; font-size: 0.8rem; font-weight: 850; line-height: 1.05; text-align: center; }
+.memory-levels small { margin-top: 0.15rem; color: rgba(255,255,255,0.58); font-size: 0.62rem; font-weight: 650; }
+.memory-levels label:has(input:checked) > span { border-color: #e9ac3a; background: #e9ac3a; color: #143d35; box-shadow: inset 0 -3px 0 rgba(92,56,11,0.2); }
+.memory-levels label:has(input:checked) small { color: rgba(20,61,53,0.72); }
+.memory-levels input:focus-visible + span { outline: 3px solid white; outline-offset: 2px; }
 
 .memory-sound {
   display: flex;
@@ -1680,6 +1720,8 @@ h1 em,
 .memory-hud span { color: rgba(255,255,255,0.62); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .memory-hud strong { overflow: hidden; color: white; font-size: clamp(0.93rem, 1.8vw, 1.25rem); text-overflow: ellipsis; white-space: nowrap; }
 .memory-hud b { font: inherit; }
+.memory-progress { overflow: hidden; background: rgba(255,255,255,0.12); }
+.memory-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #e9ac3a, #bd4f3c); transition: width 240ms ease; }
 
 .memory-play-area {
   position: relative;
@@ -1803,15 +1845,17 @@ h1 em,
 }
 
 @media (max-width: 780px) {
-  .memory-game-shell { grid-template-rows: auto auto minmax(0, 1fr); }
+  .memory-game-shell { grid-template-rows: auto auto 0.35rem minmax(0, 1fr); }
   .memory-header { align-items: flex-start; padding: 0.7rem; }
   .memory-logo { width: 2.8rem; height: 2.8rem; box-shadow: 3px 3px 0 #e9ac3a; }
   .memory-brand p { display: none; }
   .memory-brand h2 { font-size: 1.55rem; }
   .memory-controls { justify-content: flex-end; flex-wrap: wrap; gap: 0.4rem; }
-  .memory-level span,
   .memory-sound span { display: none; }
-  .memory-level select { min-height: 2.35rem; max-width: 10.5rem; padding-block: 0.35rem; font-size: 0.76rem; }
+  .memory-levels { min-width: min(100%, 22rem); padding-top: 0.9rem; }
+  .memory-levels legend { margin-top: -0.9rem; font-size: 0.56rem; }
+  .memory-levels label > span { min-height: 2.45rem; padding: 0.3rem 0.4rem; font-size: 0.7rem; }
+  .memory-levels small { font-size: 0.56rem; }
   .memory-sound { min-height: 2.35rem; padding: 0 0.55rem; }
   .memory-new,
   .memory-close { min-height: 2.35rem; padding: 0.45rem 0.65rem; font-size: 0.76rem; }
@@ -1834,9 +1878,10 @@ h1 em,
 
 @media (max-width: 460px) {
   .memory-header { display: grid; grid-template-columns: auto 1fr; }
-  .memory-controls { display: grid; grid-template-columns: 1fr auto auto; }
-  .memory-new { display: none; }
-  .memory-level select { width: 100%; max-width: none; }
+  .memory-controls { display: grid; grid-template-columns: auto 1fr auto; width: 100%; }
+  .memory-levels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; min-width: 0; }
+  .memory-header .memory-new { display: inline-flex; align-items: center; justify-content: center; }
+  .memory-result .memory-new { display: inline-flex; }
   .memory-board { gap: 0.38rem; }
   .memory-status { font-size: 0.74rem; }
   .memory-card-back small { display: none; }

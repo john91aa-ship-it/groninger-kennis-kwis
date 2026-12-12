@@ -24,7 +24,7 @@
 
   const dialog = document.querySelector("[data-memory-dialog]");
   const board = document.querySelector("[data-memory-board]");
-  const levelSelect = document.querySelector("[data-memory-level]");
+  const levelInputs = [...document.querySelectorAll("[data-memory-level-option]")];
   const soundToggle = document.querySelector("[data-memory-sound]");
   const result = document.querySelector("[data-memory-result]");
   const nameInput = document.querySelector("#player-name");
@@ -71,6 +71,11 @@
     document.querySelector("[data-memory-time]").textContent = formatTime(elapsedSeconds());
     const best = loadBest()[state.level];
     document.querySelector("[data-memory-best]").textContent = best ? `${best.moves} zetten · ${formatTime(best.seconds)}` : "Nog geen record";
+    const progress = (state.matches / config.pairs) * 100;
+    document.querySelector("[data-memory-progress]").style.width = `${progress}%`;
+    const progressWrap = document.querySelector("[data-memory-progress-wrap]");
+    progressWrap.setAttribute("aria-valuemax", String(config.pairs));
+    progressWrap.setAttribute("aria-valuenow", String(state.matches));
   }
 
   function startTimer() {
@@ -225,7 +230,7 @@
   function newGame() {
     stopTimer();
     roundToken += 1;
-    const level = levelSelect.value;
+    const level = levelInputs.find((input) => input.checked)?.value || "normal";
     const config = levels[level];
     const selected = icons.slice(0, config.pairs);
     const deck = shuffled(selected.flatMap((item) => [
@@ -277,7 +282,7 @@
   document.querySelector("[data-memory-new]").addEventListener("click", newGame);
   document.querySelector("[data-memory-again]").addEventListener("click", newGame);
   document.querySelector("[data-memory-finish]").addEventListener("click", closeGame);
-  levelSelect.addEventListener("change", newGame);
+  levelInputs.forEach((input) => input.addEventListener("change", newGame));
   dialog.addEventListener("cancel", () => {
     stopTimer();
     roundToken += 1;
